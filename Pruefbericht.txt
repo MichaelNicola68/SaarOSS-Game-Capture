@@ -1,0 +1,56 @@
+SaarOSS Game Capture 1.0.0 RC1  •  Windows x64  •  29.12.2026
+SaarOSS.de - Michael Nicola  •  Programmiert von ChatGPT (OpenAI)
+GPL-3.0 Open Source
+
+Ergebnis
+Die RC1 ist für die Erprobung vorgesehen. 13 Programmprüfungen endeten mit
+Rückgabewert 0. Die Datei Messwerte\Exitcodes.txt nennt alle Aufrufe.
+Eine Einzelprüfung der globalen Windows-Tasten meldete Fehler 5 und wurde
+übersprungen. Einzelheiten und Einschränkungen stehen weiter unten.
+
+Build
+Grundlage war das geprüfte Archiv der Version 0.9.6. .NET 10, WPF, der
+NVENC-Adapter und die Rust-Bibliothek wurden für Windows x64 gebaut.
+Beide Rust-Einzeltests waren erfolgreich. WiX 7.0.1 erzeugte die MSI
+für das aktuelle Benutzerkonto mit eingebettetem Cabinet und Startmenü.
+Die entpackten 16 Nutzdateien des MSI stimmen per SHA-256 mit Portable überein.
+Beide fünfseitigen PDF-Handbücher wurden geladen, gerendert und geprüft.
+
+Video, Ton und Wiederherstellung
+HEVC auf dem direkten GPU-Weg mit synthetischer Bewegung bei 5120 × 1440.
+Die MP4-Dateien mit 60, 90 und 120 FPS waren dekodierbar. In den kurzen
+Läufen lagen 4 von 308, 16 von 460 und 38 von 619 Ausgaben mehr als einen
+Bildtakt zurück. Diese Versuche mit Testbildern sind kein Spielbenchmark.
+Die Empfehlung für das geprüfte Gerät lautete 60 FPS und 40 Mbit/s.
+Der AV1-Test erzeugte ebenfalls eine lesbare MP4 in voller Breite.
+Künstliche Video- und Tonsignale prüften unter anderem getrennte Spuren,
+den Schnitt, Szenenmarken und die Wiederherstellung. Zwei simulierte
+Unterbrechungen pro Aufnahmeweg wurden überwunden. In beiden Fällen
+konnten Videodaten mit Ton gerettet werden. Beim Highlight-Export blieb
+die Prüfsumme des Testoriginals unverändert.
+
+BF6-Gegenprobe
+Die RC1 fand in einer bereits mit 0.9.6 aufgenommenen Testpartie die vier
+erwarteten Szenen mit zusammen fünf Abschüssen. Kopfschuss bei 01:54,000,
+Abschuss bei 02:52,250, Doppel-Kill bei 04:46,250 und Abschuss bei 06:31,250.
+Die kleine Abweichung zur Live-Markierung beträgt höchstens 0,30 Sekunden.
+Die Originalaufnahme wurde nicht geändert und ist nicht im Paket enthalten.
+Andere HUD-Größen und verdeckte Symbole können die Erkennung beeinflussen.
+
+Einrichtung und Aktualisierung
+Die Vorschauen für Deutsch und Englisch wurden gestartet. Geprüft wurden
+auch fehlende und veränderte Werkzeuge, das Einlesen der Einstellungen,
+Rücksicherung, Produktprüfung der MSI, Versionsvergleich, falsche Prüfsummen
+und ungültige Katalogdaten. Der Katalog für saaross.de ist nur vorbereitet.
+Bei der Überprüfung wurde keine neue Version auf einem Server veröffentlicht.
+
+Offene Praxistests
+Eine echte Windows-Installation, Reparatur, Aktualisierung und Deinstallation
+sowie die Online-Abfrage eines veröffentlichten Katalogs stehen aus. Die MSI
+und das Programm sind nicht digital signiert. Die englische Oberfläche enthält
+noch deutsche technische Meldungen. Installer und ausführliche Berichte sind
+deutsch. FFmpeg und FFprobe bleiben externe Voraussetzungen.
+Für einen Praxistest die globale Tastenregistrierung, den Hotkey im Spiel,
+das Overlay, die echte Kamera, das Mikrofon und die zeitliche Übereinstimmung
+des Spieltons bei einer neuen Aufnahme prüfen. Unter Messwerte stehen die
+zugehörigen lokalen Testprotokolle.
