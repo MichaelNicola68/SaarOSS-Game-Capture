@@ -1,0 +1,25 @@
+<Window x:Class="Game.FrameView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS Game Capture  ·  Replay-Bild" Width="1060" Height="640" MinWidth="720" MinHeight="480" WindowStartupLocation="CenterOwner" Background="#0C131F" Foreground="#F1F6FC" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" PreviewKeyDown="KeyPress">
+ <Grid Margin="24,19,24,21">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,15">
+   <ComboBox Name="Stars" DockPanel.Dock="Right" Width="193" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" AutomationProperties.Name="Zum Highlight springen"/>
+   <TextBlock Name="Format" DockPanel.Dock="Right" FontSize="14" Foreground="#5CE4BF" VerticalAlignment="Center"/>
+   <StackPanel><TextBlock FontSize="23" FontWeight="SemiBold">Replay-Bild auswählen</TextBlock>
+   <TextBlock Name="SourceName" Margin="0,4,0,0" Foreground="#A9BCD1" TextTrimming="CharacterEllipsis" MaxWidth="480" HorizontalAlignment="Left"/></StackPanel>
+  </DockPanel>
+  <Border Grid.Row="1" Background="#040A11" CornerRadius="10"><Image Name="Picture" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
+  <DockPanel Grid.Row="2" Margin="1,14,1,6">
+   <TextBlock Name="Position" Foreground="#5CE4BF" DockPanel.Dock="Right" FontSize="16" FontFamily="Consolas"/>
+   <TextBlock Name="Info" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" Foreground="#B6C7DB"/>
+  </DockPanel>
+  <Slider Grid.Row="3" Name="Seek" Margin="0,4,0,18" Minimum="0" TickFrequency="1" SmallChange="1" IsMoveToPointEnabled="True" IsSnapToTickEnabled="True" ValueChanged="SeekChanged" AutomationProperties.Name="Einzelbild auswählen"/>
+  <DockPanel Grid.Row="4">
+   <Button DockPanel.Dock="Right" Click="Done" Padding="12,9" Margin="9,0,0,0">Schließen</Button>
+   <Button Name="Export" DockPanel.Dock="Right" IsEnabled="False" Click="SaveFrame" Background="#5CE4BF" Foreground="#08271F">PNG speichern</Button>
+   <Button Name="Previous" DockPanel.Dock="Left" Click="Prev" Padding="12,9" ToolTip="Pfeil links">← Voriges Bild</Button>
+   <Button Name="Following" DockPanel.Dock="Left" Click="Next" Padding="12,9" Margin="8,0,0,0" ToolTip="Pfeil rechts">Nächstes Bild →</Button>
+   <TextBlock Foreground="#A9BCD1" Margin="14,0" TextTrimming="CharacterEllipsis" VerticalAlignment="Center">Strg + Pfeil  ·  1 Sekunde</TextBlock>
+  </DockPanel>
+ </Grid>
+</Window>

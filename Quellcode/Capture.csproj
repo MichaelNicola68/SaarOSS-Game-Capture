@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>SaarOSS-Game-Capture</AssemblyName>
+    <ApplicationIcon>Capture.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Company>SaarOSS.de - Michael Nicola</Company>
+    <Description>SaarOSS Game Capture • Programmiert von ChatGPT (OpenAI)</Description>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>1.0.0-rc.1</Version>
+    <FileVersion>1.0.0.1</FileVersion>
+    <Product>SaarOSS Game Capture</Product>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="System.Management" Version="10.0.2" /><PackageReference Include="NAudio.Wasapi" Version="2.2.1" /><AssemblyMetadata Include="RustHash" Value="$(RustHash)" /></ItemGroup>
+</Project>

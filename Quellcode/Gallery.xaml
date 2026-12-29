@@ -1,0 +1,84 @@
+<Window x:Class="Game.Gallery" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS Game Capture  ·  Galerie &amp; Schnitt" WindowStartupLocation="CenterOwner" Width="1230" Height="870" MinWidth="1000" MinHeight="680" Background="#0C131F" Foreground="#F1F6FC" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+ <Grid Margin="24,18,24,16">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,18">
+   <Button x:Name="Browse" DockPanel.Dock="Right" Click="OpenOutput" VerticalAlignment="Center">Clip-Ordner</Button>
+   <Button x:Name="RefreshBtn" DockPanel.Dock="Right" Click="Reload" VerticalAlignment="Center" Margin="8,0">Neu laden</Button>
+   <ComboBox Name="SortBy" DockPanel.Dock="Right" Width="140" SelectionChanged="SortChanged" Margin="8,0" ToolTip="Videos mit Erkennungsbericht sortieren"/>
+   <TextBlock FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center"><Run Foreground="#5CE4BF">SaarOSS</Run>  Galerie &amp; Schnitt</TextBlock>
+  </DockPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="265"/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <Border Background="#152234" CornerRadius="12" Padding="12">
+    <DockPanel>
+     <TextBlock DockPanel.Dock="Top" Name="Total" Margin="6,0,0,9" FontSize="16" FontWeight="SemiBold">Aufnahmen</TextBlock>
+     <ListBox x:Name="Library" SelectionChanged="Selected" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="Transparent" BorderThickness="0" Foreground="White" HorizontalContentAlignment="Stretch">
+      <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="Template"><Setter.Value>
+       <ControlTemplate TargetType="ListBoxItem">
+        <Border x:Name="card" Background="#0F1B2B" Margin="0,0,4,9" Padding="8" BorderThickness="1" BorderBrush="Transparent" CornerRadius="8"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="card" Property="Background" Value="#24364B"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="card" Property="BorderBrush" Value="#5CE4BF"/><Setter TargetName="card" Property="Background" Value="#1B3942"/></Trigger></ControlTemplate.Triggers>
+       </ControlTemplate>
+      </Setter.Value></Setter></Style></ListBox.ItemContainerStyle>
+     </ListBox>
+    </DockPanel>
+   </Border>
+   <Grid Grid.Column="2">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition MinHeight="80"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel>
+    <DockPanel Margin="0,0,0,10">
+      <Button DockPanel.Dock="Right" Name="Quality" Click="QualityClick" Margin="8,0,0,0">Qualität</Button>
+      <Button DockPanel.Dock="Right" Name="ScanBtn" Click="ScanClick" ToolTip="Analysiert lokal vier Bilder pro Sekunde. Die MP4 und der ursprüngliche Bericht bleiben unverändert.">Szenen suchen</Button>
+      <ComboBox Name="ScanMode" Width="135" Margin="0,0,8,0" DockPanel.Dock="Right" AutomationProperties.Name="Spiel für Bildanalyse"/>
+      <TextBlock Name="ScanResult" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#A9BCD1"/>
+    </DockPanel>
+    <DockPanel Margin="0,0,0,10">
+     <TextBlock x:Name="Format" Foreground="#5CE4BF" VerticalAlignment="Center" DockPanel.Dock="Right"/>
+     <TextBlock x:Name="FileTitle" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+    </DockPanel>
+    </StackPanel>
+    <Border Grid.Row="1" Background="#050911" CornerRadius="8"><Image Name="Picture" Stretch="Uniform"/></Border>
+    <StackPanel Grid.Row="2" x:Name="Transport">
+     <Slider Name="Seek" Margin="0,12,0,10" Minimum="0" TickFrequency="1" SmallChange="1" IsMoveToPointEnabled="True" IsSnapToTickEnabled="True" ValueChanged="SeekChanged" AutomationProperties.Name="Videozeit"/>
+     <DockPanel>
+      <ComboBox Name="Stars" DockPanel.Dock="Right" Width="194" SelectionChanged="GoStar" AutomationProperties.Name="Markierungen"/>
+      <Button Name="AddStar" DockPanel.Dock="Right" Click="ToggleStar" Margin="0,0,8,0" ToolTip="Zeitmarke nur in dieser Auswahl hinzufügen oder entfernen">★ Markieren</Button>
+      <Button Name="Play" Click="TogglePlay" Width="92" Background="#5CE4BF" Foreground="#08271F">▶ Start</Button>
+      <Button Click="Prev" Margin="8,0,4,0" Padding="11,6" ToolTip="Ein Bild zurück">◀</Button><Button Click="Next" Padding="11,6" ToolTip="Ein Bild vor">▶</Button>
+      <TextBlock x:Name="Timecode" FontFamily="Consolas" Foreground="#5CE4BF" VerticalAlignment="Center" Margin="12,0,0,0"/>
+     </DockPanel>
+    </StackPanel>
+    <Border Grid.Row="3" Name="Editor" Margin="0,14,0,10" Background="#152234" CornerRadius="10" Padding="15,12">
+     <StackPanel>
+      <DockPanel>
+       <Button DockPanel.Dock="Right" Name="Export" Click="ExportClick" Background="#5CE4BF" Foreground="#08271F" ToolTip="In voller Auflösung als neue MP4 exportieren">Clip speichern</Button>
+       <Button Click="SetIn" Padding="10,7" ToolTip="Aktuelles Bild als Start">[ Start</Button>
+       <TextBlock Name="Begin" Margin="8,0,16,0" VerticalAlignment="Center" FontFamily="Consolas"/>
+       <Button Click="SetOut" Padding="10,7" ToolTip="Aktuelles Bild als letztes Bild">Ende ]</Button>
+       <TextBlock Name="End" Margin="8,0,10,0" VerticalAlignment="Center" FontFamily="Consolas"/>
+       <TextBlock Name="Span" Foreground="#5CE4BF" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+      <DockPanel Margin="0,10,0,0">
+       <Button DockPanel.Dock="Right" Name="Batch" Click="ExportClick" ToolTip="Ein Clip pro Zeitmarke mit Vor- und Nachlauf">Alle Highlights</Button>
+       <TextBlock Text="Vorlauf" VerticalAlignment="Center" Margin="0,0,8,0"/><ComboBox Name="Before" Width="88" AutomationProperties.Name="Vorlauf"/>
+       <TextBlock Text="Nachlauf" VerticalAlignment="Center" Margin="14,0,8,0"/><ComboBox Name="After" Width="88" AutomationProperties.Name="Nachlauf"/>
+       <TextBlock Name="CodecInfo" Margin="14,0,6,0" Foreground="#A9BCD1" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
+      </DockPanel>
+     </StackPanel>
+    </Border>
+    <Border Grid.Row="4" Background="#152234" CornerRadius="10" Padding="15,10">
+     <StackPanel>
+      <DockPanel><ComboBox x:Name="ChartMode" Width="170" DockPanel.Dock="Right" SelectionChanged="ModeChanged" AutomationProperties.Name="Diagramm"/>
+       <TextBlock x:Name="Legend" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontSize="13"/></DockPanel>
+      <Canvas Name="Chart" Height="78" Background="#0C1523" Margin="0,7,0,0" SizeChanged="ResizeGraph" ClipToBounds="True" MouseLeftButtonDown="Jump" Cursor="Hand"/>
+     </StackPanel>
+    </Border>
+   </Grid>
+  </Grid>
+  <DockPanel Grid.Row="2" Margin="0,12,0,0">
+   <Button DockPanel.Dock="Right" x:Name="CancelBtn" Click="CancelExport" Visibility="Collapsed">Abbrechen</Button>
+   <ProgressBar DockPanel.Dock="Right" x:Name="Progress" Width="175" Margin="10,0" Maximum="1" Height="7" Visibility="Collapsed" Foreground="#5CE4BF" Background="#24364B"/>
+   <TextBlock Name="Message" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="#BBD0E7"/>
+  </DockPanel>
+ </Grid>
+</Window>
