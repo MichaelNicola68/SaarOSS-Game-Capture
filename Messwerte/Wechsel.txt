@@ -1,0 +1,9 @@
+HRESULT 0x887A0026 OK
+Verlust vor dem ersten Bild OK
+Kein Zugriff auf die verlorene Quelle OK
+Begrenzte Neuversuche OK
+Erst nach frischem Bild verbunden OK
+Erneuter Verlust im Betrieb OK
+Zeitlimit auch bei wiederholtem Verlust OK
+Andere Treiberfehler werden weitergegeben OK
+Monitor, Adapter und Bereich gesichert OK

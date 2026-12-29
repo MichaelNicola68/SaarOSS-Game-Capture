@@ -1,0 +1,7 @@
+MP4-Probe 1280x720 OK
+1280 × 720  av1  120 Bilder  2,000 s  Ton 2,005 s
+1280 × 720  av1  280 Bilder  4,667 s  Ton 4,650 s
+MP4-Probe 5120x1440 OK
+5120 × 1440  av1  120 Bilder  2,000 s  Ton 2,005 s
+5120 × 1440  av1  331 Bilder  5,517 s  Ton 5,504 s
+OK

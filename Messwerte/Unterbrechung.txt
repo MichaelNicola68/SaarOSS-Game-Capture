@@ -1,0 +1,42 @@
+640x360 • 30 FPS • hevc_nvenc
+DirectX
+Bildquelle   2× wiederhergestellt · 2 Verbindungsversuche
+Letzte 1,00 s   ·   30 FPS · 30 neu/s · 0 Wdh
+Geschätzte Bildwechsel   30,0/s
+
+Ausgabebilder   101
+Neue DirectX-Bilder   28,8/s
+Vorheriges Bild erneut verwendet   4 (4,0 %)
+Neue Bilder mit identischen Prüfzeilen   0
+Geschätzte Bildwechsel   28,8/s
+
+Zeitlimit bei der Bildabfrage   0
+Nur Mausänderung   0
+Ausgabe über einen Bildtakt im Rückstand   0
+
+Mittelwerte der gesamten Sitzung. Verglichen wird die Helligkeit in 96 Bildzeilen. Kleine Änderungen dazwischen können unbemerkt bleiben. Bei Standbildern sind Wiederholungen normal. Die Werte messen keine Spiel-FPS.
+
+Videodaten an FFmpeg   345,6 kB/Bild
+Standard · unkomprimierte NV12-Bilder
+C#  101 Bilder, Ton und Rettung OK
+640x360 • 30 FPS • hevc_nvenc
+Rust · GPU direkt
+Bildquelle   2× wiederhergestellt · 2 Verbindungsversuche
+Letzte 1,00 s   ·   30 FPS · 30 neu/s · 0 Wdh
+Geschätzte Bildwechsel   30,0/s
+
+Ausgabebilder   102
+Neue DirectX-Bilder   28,8/s
+Vorheriges Bild erneut verwendet   4 (3,9 %)
+Neue Bilder mit identischen Prüfzeilen   0
+Geschätzte Bildwechsel   28,8/s
+
+Zeitlimit bei der Bildabfrage   0
+Nur Mausänderung   0
+Ausgabe über einen Bildtakt im Rückstand   0
+
+Mittelwerte der gesamten Sitzung. Verglichen wird die Helligkeit in 96 Bildzeilen. Kleine Änderungen dazwischen können unbemerkt bleiben. Bei Standbildern sind Wiederholungen normal. Die Werte messen keine Spiel-FPS.
+
+Videodaten an FFmpeg   0,3 kB/Bild
+GPU direkt · HEVC-Pakete
+Rust  102 Bilder, Ton und Rettung OK

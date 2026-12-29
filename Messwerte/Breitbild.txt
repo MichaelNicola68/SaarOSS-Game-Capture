@@ -1,0 +1,63 @@
+5120x1440 • 60 FPS • hevc_nvenc
+Rust · GPU direkt
+Letzte 1,00 s   ·   60 FPS · 60 neu/s · 0 Wdh
+Geschätzte Bildwechsel   60,0/s
+
+Ausgabebilder   308
+Neue DirectX-Bilder   60,0/s
+Vorheriges Bild erneut verwendet   0 (0,0 %)
+Neue Bilder mit identischen Prüfzeilen   0
+Geschätzte Bildwechsel   60,0/s
+
+Zeitlimit bei der Bildabfrage   0
+Nur Mausänderung   0
+Ausgabe über einen Bildtakt im Rückstand   4
+
+Mittelwerte der gesamten Sitzung. Verglichen wird die Helligkeit in 96 Bildzeilen. Kleine Änderungen dazwischen können unbemerkt bleiben. Bei Standbildern sind Wiederholungen normal. Die Werte messen keine Spiel-FPS.
+
+Videodaten an FFmpeg   82,4 kB/Bild
+GPU direkt · HEVC-Pakete
+MP4 · 308 Bilder · 5,134 s · 40 Mbit/s
+Dekodierung OK
+5120x1440 • 90 FPS • hevc_nvenc
+Rust · GPU direkt
+Letzte 1,00 s   ·   90 FPS · 90 neu/s · 0 Wdh
+Geschätzte Bildwechsel   90,0/s
+
+Ausgabebilder   460
+Neue DirectX-Bilder   90,0/s
+Vorheriges Bild erneut verwendet   0 (0,0 %)
+Neue Bilder mit identischen Prüfzeilen   0
+Geschätzte Bildwechsel   90,0/s
+
+Zeitlimit bei der Bildabfrage   0
+Nur Mausänderung   0
+Ausgabe über einen Bildtakt im Rückstand   16
+
+Mittelwerte der gesamten Sitzung. Verglichen wird die Helligkeit in 96 Bildzeilen. Kleine Änderungen dazwischen können unbemerkt bleiben. Bei Standbildern sind Wiederholungen normal. Die Werte messen keine Spiel-FPS.
+
+Videodaten an FFmpeg   74,3 kB/Bild
+GPU direkt · HEVC-Pakete
+MP4 · 460 Bilder · 5,112 s · 60 Mbit/s
+Dekodierung OK
+5120x1440 • 120 FPS • hevc_nvenc
+Rust · GPU direkt
+Letzte 1,01 s   ·   120 FPS · 120 neu/s · 0 Wdh
+Geschätzte Bildwechsel   120,3/s
+
+Ausgabebilder   619
+Neue DirectX-Bilder   120,0/s
+Vorheriges Bild erneut verwendet   0 (0,0 %)
+Neue Bilder mit identischen Prüfzeilen   0
+Geschätzte Bildwechsel   120,0/s
+
+Zeitlimit bei der Bildabfrage   0
+Nur Mausänderung   0
+Ausgabe über einen Bildtakt im Rückstand   38
+
+Mittelwerte der gesamten Sitzung. Verglichen wird die Helligkeit in 96 Bildzeilen. Kleine Änderungen dazwischen können unbemerkt bleiben. Bei Standbildern sind Wiederholungen normal. Die Werte messen keine Spiel-FPS.
+
+Videodaten an FFmpeg   68,6 kB/Bild
+GPU direkt · HEVC-Pakete
+MP4 · 619 Bilder · 5,159 s · 90 Mbit/s
+Dekodierung OK

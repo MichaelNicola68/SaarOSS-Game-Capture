@@ -1,0 +1,11 @@
+Zuordnung per EXE-Name, Teiltreffer ausgeschlossen, Erkennung aus OK
+Highlights speichern, Neustart simulieren, ungültige Werte, defektes JSON und Rücksicherung OK
+Dreifachtreffer mit Kopfschuss, Bestätigung und Bericht OK
+Simulierte Tonpakete 20/40/80/100 ms mit bis zu 10 ms Jitter, Lücken, Ringumlauf und verspätete Daten OK
+10 s mit zwei Tonspuren bei 30/40/60/90/120 FPS jeweils 480000 Abtastzeitpunkte OK
+Bewertung mit und ohne Messwerte, Hinweisen, Bild- und Tonwarnungen OK
+5120 × 1440, Rust · Replay mit Doppelmarke, kein Duplikat
+MP4-Suche, Gegenprobe, Export, Ereignisbericht und Rettung mit Ton OK
+1920 × 1080, Standard · Replay mit Doppelmarke, kein Duplikat
+MP4-Suche, Gegenprobe, Export, Ereignisbericht und Rettung mit Ton OK
+OK

@@ -1,0 +1,9 @@
+Lokales Profil, Sonderzeichen, Validierung und erneutes Lesen OK
+Simulierte AMD- und Intel-Monitorzuordnung und Leistungsreserve OK
+Sechs Positionen, freie Platzierung und negative Bildschirmkoordinaten OK
+Alle fünf Bildraten, je 480000 Stereo-Samplepaare in 10 s und ein Schreibaufruf pro Bild OK
+90 FPS · Rust · Replay 180 Bilder · Rettung 411 Bilder · 4,567 s · Oben links
+120 FPS · Rust · Replay 240 Bilder · Rettung 547 Bilder · 4,559 s · Oben rechts
+90 FPS · Standard · Replay 180 Bilder · Rettung 414 Bilder · 4,600 s · Oben mittig
+120 FPS · Standard · Replay 240 Bilder · Rettung 550 Bilder · 4,584 s · Unten links
+OK

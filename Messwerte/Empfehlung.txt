@@ -1,0 +1,2 @@
+Empfehlung übernommen  ·  HEVC  ·  NVIDIA NVENC  ·  60 FPS  ·  40 Mbit/s
+5120x1440 • 60 FPS • hevc_nvenc

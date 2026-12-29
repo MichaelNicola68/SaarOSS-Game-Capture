@@ -1,0 +1,9 @@
+Smart, Randdetails, wechselnde Breite und Ladelogo OK
+0.7-Format, Profilzuordnung, Teiltreffer, Schutz bei fehlerhafter Änderung OK
+CPU 1%   GPU 0%   VRAM 1,8 GiB   RAM 10,0/31,9 GiB
+CPU –   GPU 55 °C
+Messwertauswahl und Highlight-Zeitfenster OK
+4344 × 1440 mit Schutzabstand, 60 FPS, 40 Mbit/s
+Replay  180 Bilder, Marke bei 00:00:02.250, Differenz 8,0 ms
+Aufnahme  180 Bilder, Marke bei 00:00:01.250, Differenz 8,0 ms
+Rust / HEVC, Replay parallel, MP4-Dekodierung, Markensprung, Berichtsschutz und Wiederherstellung OK

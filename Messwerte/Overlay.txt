@@ -1,0 +1,12 @@
+OK  RAM im Overlay
+OK  Auswahl und Deckkraft
+OK  Live-Werte ohne Aufnahme
+OK  Vordergrund, Klickdurchleitung und Fokus
+OK  Position Monitor 2
+OK  Unveränderte Aufnahmequelle
+OK  Position Monitor 1
+OK  Unveränderte Aufnahmequelle
+OK  Position Spielmonitor
+OK  Unveränderte Aufnahmequelle
+OK  Wiederherstellung nach Positions- und Rangverlust
+OK  Kein Fokuswechsel zum Overlay

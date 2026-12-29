@@ -1,0 +1,3 @@
+MSI 1.0.0, Hersteller, UpgradeCode, Produkt, SHA-256, Versionsvergleich und ungültige Kataloge OK
+Einstellungen, Sprache, fehlende und veränderte Werkzeuge sowie Rücksicherung OK
+DE/EN OK

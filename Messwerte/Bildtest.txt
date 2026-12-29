@@ -1,0 +1,7 @@
+Randprüfung, Intro, Vollbild, Ecken, Warteprofil und Skalierung OK
+Bildbereiche und negative Bildschirmkoordinaten OK
+PNG erneut geöffnet, Pixel geprüft. 5120 × 1440 und 4320 × 1440 OK
+F10, Kombinationen, reservierte Tasten, Speichern und Deaktivieren OK
+Simulierte Doppelbelegung, Wechsel und Freigabe OK
+Windows-Hotkeytest übersprungen. Fehler 5
+OK

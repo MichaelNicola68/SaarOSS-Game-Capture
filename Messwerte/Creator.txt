@@ -1,0 +1,17 @@
+DirectX mit Kamera-Testbild
+hevc_nvenc   1280 × 720   213 Bilder   2 Tonspuren   3,550 s
+Vollständig dekodiert, 3 Messpunkte, Rettung beider Tonspuren OK
+Clip 96 Bilder / Highlight 120 Bilder, beide Tonspuren und verschobene Zeitmarke OK
+DirectX mit Kamera-Testbild
+av1_direct   1280 × 720   209 Bilder   2 Tonspuren   3,484 s
+Vollständig dekodiert, 3 Messpunkte, Rettung beider Tonspuren OK
+Clip 96 Bilder / Highlight 120 Bilder, beide Tonspuren und verschobene Zeitmarke OK
+FFmpeg-Eingang mit synthetischem Bild und PCM
+h264_nvenc   1280 × 720   206 Bilder   2 Tonspuren   3,434 s
+Vollständig dekodiert, 0 Messpunkte, Rettung beider Tonspuren OK
+Clip 96 Bilder / Highlight 120 Bilder, beide Tonspuren und verschobene Zeitmarke OK
+DirectX mit Kamera-Testbild
+h264_nvenc   1280 × 720   206 Bilder   2 Tonspuren   3,434 s
+Vollständig dekodiert, 3 Messpunkte, Rettung beider Tonspuren OK
+Clip 96 Bilder / Highlight 120 Bilder, beide Tonspuren und verschobene Zeitmarke OK
+OK
