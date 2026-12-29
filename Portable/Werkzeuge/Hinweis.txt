@@ -1,0 +1,43 @@
+FFmpeg und FFprobe sind externe Programme und werden nicht mitgeliefert.
+
+Für einen dauerhaften lokalen Betrieb zwei zusammengehörende Windows-x64-Dateien
+einer vertrauenswürdigen statischen FFmpeg-Ausgabe hier ablegen.
+
+    ffmpeg.exe
+    ffprobe.exe
+
+Alternativ „FFmpeg wählen“ anklicken und den Ordner mit beiden Dateien für
+die aktuelle Sitzung auswählen. Das Programm führt beide Dateien lokal aus.
+Vor dem Einsatz Quelle und Prüfsummen kontrollieren. Die Downloadübersicht
+des Projekts ist unter https://ffmpeg.org/download.html zu finden.
+
+Die Ausgabe muss gdigrab, lavfi/testsrc2, Segmentierung mit Matroska,
+AVI mit NV12/PCM, rawvideo, overlay, den concat-Demuxer, MP4, bei Ton AAC und mindestens einen passenden
+Video-Encoder enthalten. Geprüft werden je nach Hardware H.264, HEVC und AV1
+über NVIDIA NVENC, AMD AMF oder Intel QSV sowie H.264 via libx264.
+Angezeigt werden die Encoder, die den kurzen Test bestehen.
+Auf dem Entwicklungs-PC erkennt die App zusätzlich die vorhandenen
+Audials-2024-Werkzeuge auf Laufwerk D anhand ihrer SHA-256-Werte.
+Es werden keine Audials-Dateien kopiert oder verteilt.
+Für gleichmäßige Zeitstempel wird außerdem der Bitstream-Filter setts benötigt.
+
+Für die Bildauswahl wird ein passender Decoder sowie der PNG-Encoder benötigt.
+Für AV1 prüft die Anwendung av1_nvenc, av1_amf oder av1_qsv gemäß erkannter
+Hardware und liest das Ergebnis wieder als MP4 ein. libaom-av1 ersetzt
+keinen Hardware-Encoder. Die AV1-Option kann daher fehlen.
+
+Der optionale Modus „Rust · GPU direkt“ benötigt zusätzlich AVI mit HEVC,
+HEVC-Parser und Stream-Kopie nach Matroska. Der Auto-Test verwendet den
+Null-Muxer und die Fortschrittsausgabe von FFmpeg. Erste Tests vor einer
+längeren Sitzung empfehlen sich auch bei einem Wechsel der Videowerkzeuge.
+
+Seit 1.0.0 RC1 kann die Einrichtung den Ordner und die SHA-256-Werte beider
+Dateien dauerhaft speichern. Nach einem Austausch erneut prüfen.
+
+Ergänzung für 0.9.0
+Für die Kamera benötigt FFmpeg DirectShow (dshow), fps, scale, pad und
+BGRA-Rohbildausgabe. Für getrennte Tonspuren werden pan, AAC und mehrere
+Audiostreams benötigt. Die Galerie verwendet lokale MP4-Decoder, PNG,
+Rohbild- und PCM-Ausgabe. Für den Export wird ein passender FFmpeg-Encoder
+benötigt. Der direkte AV1-Weg benötigt AVI mit AV01, Matroska, MP4 und einen
+AV1-Decoder. Er kann auch ohne den FFmpeg-Encoder av1_nvenc verfügbar sein.
