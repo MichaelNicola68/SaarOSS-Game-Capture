@@ -1,0 +1,904 @@
+SaarOSS Game Capture 1.0.0 RC1   •   Windows x64   •   Testfassung vom 29.12.2026
+Hersteller: SaarOSS.de - Michael Nicola
+Programmiert von: ChatGPT (OpenAI)
+Lizenz: GPL-3.0 Open Source
+
+Erster Start
+
+1. Prüfe vor dem Entpacken den SHA-256-Wert der ZIP-Datei in PowerShell mit
+   Get-FileHash .\SaarOSS-Game-Capture-1.0.0-RC1-Windows-x64.zip -Algorithm SHA256
+   Vergleiche alle Zeichen mit der separat bereitgestellten .sha256-Datei.
+   Bei einer Abweichung die Datei nicht starten.
+2. Entpacke die ZIP vollständig in einen neuen Ordner auf einem lokalen Laufwerk.
+3. Schließe ältere Versionen. Bewahre den bisherigen Ordner auf.
+   Wähle im entpackten Hauptordner Setup.msi für die Installation mit
+   Startmenü-Eintrag oder starte Portable\SaarOSS-Game-Capture.exe ohne
+   Installation. Nutze nur eine Variante zur selben Zeit. Die Testfassung
+   ist nicht signiert. Die .NET-10-Laufzeit ist enthalten. Ein Klick auf
+   „Desktop-Icon“ legt bei Bedarf eine Verknüpfung an.
+4. Für die Videoaufnahme braucht die App FFmpeg und FFprobe. Die beiden
+   Programme sind nicht im ZIP enthalten. Details stehen in Werkzeuge\Hinweis.txt.
+   Wenn kein Encoder erscheint, wähle über „FFmpeg wählen“ den lokalen
+   Ordner mit beiden Dateien aus. Anschließend erfolgt der Encoder-Test.
+5. „Hardware prüfen“ liest die Geräte neu ein, setzt den Monitor auf den
+   Hauptbildschirm und zeigt die Ergebnisse. Das Programm erkennt die Grafikkarten,
+   den Prozessor, den nutzbaren RAM, die aktiven Monitore mit Auflösung und Hz
+   sowie die Windows-Standardgeräte für Wiedergabe und Mikrofon.
+6. Wähle den Bildschirm, das Format und einen Speicherort. Diese Auswahl gilt
+   für die laufende Sitzung. Voreinstellung ist Videos\SaarOSS Game Capture
+   im Windows-Benutzerprofil. Verwende einen lokalen Ordner ohne Cloud-Synchronisation,
+   wenn die Dateien ausschließlich auf diesem PC bleiben sollen.
+
+Neu in 1.0.0 RC1
+
+• Einrichtung öffnet sich beim ersten Start und bei fehlendem Encoder.
+  Unten bleibt die Leiste mit Einrichtung, Updates und Handbuch sichtbar.
+  Die Sprache gilt ab dem nächsten Start. Die englische Bedienoberfläche
+  enthält noch einzelne deutsche Meldungen und technische Berichte.
+• Die Einrichtung merkt sich auf Wunsch einen geprüften lokalen Ordner
+  mit ffmpeg.exe und ffprobe.exe. Die Versionsprüfung startet beide Programme
+  erst nach deiner Bestätigung. Anschließend auf Speichern klicken.
+  Bei einer geänderten Datei wird die erneute Bestätigung erforderlich.
+  „FFmpeg wählen“ im Hauptfenster gilt weiterhin nur für die Sitzung.
+• Für BF6 kannst du das Wasserzeichen in der Einrichtung oben links platzieren.
+  Das gilt für die aktuelle Sitzung. Zum Behalten ein neues Spielprofil
+  speichern. Bereits gespeicherte Profile behalten die bisherige Position.
+• Bei der Installation liegt die Anwendung unter
+  %LOCALAPPDATA%\Programs\SaarOSS\Game Capture
+  Einstellungen liegen getrennt unter %LOCALAPPDATA%\SaarOSS\Game Capture
+  und werden von beiden Varianten im selben Windows-Konto verwendet.
+  Einrichtung.json enthält die Sprachauswahl und ggf. Pfad und Prüfsummen
+  der Werkzeuge. Vor Änderungen das Verzeichnis sichern. Zur Rücksicherung
+  die App schließen und die gewünschten Dateien aus der Sicherung kopieren.
+  Die Dateien mit der Endung .bak enthalten den vorherigen gespeicherten
+  Stand der Einrichtung und der Highlights, sofern dieser vorhanden ist.
+• Die MSI kann unter Installierte Apps deinstalliert werden. Lokale
+  Aufnahmen, freie Desktop-Verknüpfungen und Benutzereinstellungen werden
+  nicht vom Installer verwaltet. Die alte portable Version bleibt separat.
+• Updates fragt erst nach einem Klick auf Online nach Updates suchen die
+  Liste bei saaross.de ab. Die Adresse ist für eine spätere Freischaltung
+  vorbereitet. Die App lädt kein Installationsprogramm automatisch nach.
+  Für ein Update die neue Ausgabe aus einer vertrauenswürdigen Quelle
+  beziehen, entpacken und im Dialog Updates die Prüfsumme der MSI eingeben
+  oder online abrufen. Nur eine neuere MSI mit passendem Produkt und
+  passender Prüfsumme kann nach Bestätigung gestartet werden. Ein Update
+  aus der portablen Version startet eine separate Installation.
+  Die Prüfsumme einer ZIP ist nicht die Prüfsumme der MSI. Die MSI-Version
+  dieser RC1 ist 1.0.0. Für die nächste MSI eine höhere Versionsnummer nutzen.
+
+Seit 0.9.6   ·   Erkennung, Ton und Aufnahmecheck
+
+• Im Hauptfenster zeigt die Zeile unter „Creator“ an, für welches Spiel die
+  Erkennung bereit ist und ob der automatische Export oder die Replay-
+  Automatik eingeschaltet ist. „Bereit“ bedeutet, dass noch keine Aufnahme
+  läuft. Im eingeschalteten Overlay erscheint ebenfalls ein kurzer Status.
+• Battlefield 6 erkennt jetzt auch das dunklere Kopfschusssymbol. Ein
+  Mehrfachabschuss wird als eine Szene markiert. „Kopf“ bedeutet dann,
+  dass mindestens ein Kopfschusssymbol erkannt wurde. Die Prüfung wartet
+  auf mehrere Bilder, bevor sie ein Ereignis meldet.
+• „★ Highlights“ speichert nach Klick auf „Speichern“ die Spielauswahl,
+  die beiden Automatikoptionen sowie Vor- und Nachlauf im Windows-Konto.
+  Beim ersten Start ist die Erkennung aus. Die Auswahl startet von sich
+  aus weder eine Aufnahme noch ein Replay. Kamera und Mikrofon werden
+  über diese Datei nicht aktiviert. Zum Abschalten Spiel „Aus“ auswählen,
+  den Export abwählen und speichern.
+• Sicherung im Verzeichnis %LOCALAPPDATA%\SaarOSS\Game Capture
+  Ab dem zweiten Speichern liegt neben Highlights.json auch der vorige
+  Stand in Highlights.json.bak. Bei einer beschädigten Einstellungsdatei
+  bleiben Erkennung und automatischer Export aus. Für eine Wiederherstellung
+  die App schließen, die beschädigte Datei umbenennen und eine intakte
+  Sicherung als Highlights.json kopieren. Alternativ neu konfigurieren.
+• Unter „Webcam & Ton“ ist „Ton am Bildtakt ausrichten (DirectX)“ beim Start
+  eingeschaltet. Systemton und Mikrofon werden getrennt zeitlich eingeordnet.
+  Die App puffert die Tonausgabe um rund 140 ms, um auch spät eintreffende
+  Daten dem richtigen Abschnitt des Videos zuordnen zu können. Abschalten
+  zum Vergleich gilt bis zum Programmende. Der GDI-Tonweg bleibt unverändert.
+• Beim Speichern zeigt der Aufnahmecheck verspätete Bildausgaben sowie die
+  Differenz zwischen der Dauer der Bild- und Tonspur. „Bericht“ liefert
+  Details und bei verspäteten Ausgaben den schlechtesten Messzeitpunkt.
+  „Gut mit Hinweisen“ erscheint ab 0,5 % Verspätungen oder einzelnen
+  auffälligen Sekunden. Eine Sekunde gilt bei mehr als 10 % verspäteten
+  Ausgaben als auffällig. „Prüfen“ erscheint ab 2 % verspäteten Ausgaben,
+  ab 5 % auffälligen Sekunden, bei mehr als 100 ms Spurlängendifferenz,
+  verspäteten Tonpaketen oder einer Tonspur ohne messbaren Pegel in der
+  Sitzung. Die Bildwerte gelten für den ausgewerteten Abschnitt, die
+  Tonpaket- und Pegelwarnung für die Sitzung. „Keine Bildmessung“ bedeutet,
+  dass die Zeitmesswerte fehlen. Auch bei „Unauffällig“ empfehlen wir,
+  die Synchronität mit einer sicht- und hörbaren Aktion zu kontrollieren.
+  Die App verändert weder Auflösung noch Bildrate aufgrund der Bewertung.
+
+Seit 0.9.5   ·   Intelligente Highlights
+
+Bisherige Version vor dem Start schließen und deren Programmordner behalten.
+Die Bilderkennung und die automatische Speicherung sind zunächst aus.
+Für einen ersten Test mit vorhandenem Material ist keine neue Aufnahme nötig.
+
+Vorhandene MP4 durchsuchen
+1. „Galerie & Schnitt“ öffnen und ein Video aus dem Aufnahmeordner wählen.
+2. Oben Battlefield 6 oder Diablo IV wählen und „Szenen suchen“ anklicken.
+   Die Suche liest das Video lokal und kann eine Weile dauern. Sie lässt
+   sich abbrechen. Die Datei und der ursprüngliche Bericht bleiben erhalten.
+3. Über die Sternliste zur gewünschten Szene springen. Im Zweifel die Szene
+   ansehen und über „Entfernen“ die aktuelle Marke abwählen. „Alle Highlights“
+   exportiert alle gewählten Marken, einschließlich der manuellen.
+   „Clip speichern“ verwendet ausschließlich die gesetzten Schnittgrenzen.
+4. Suchergebnisse werden beim Schließen der Galerie verworfen. Bei exportierten
+   Clips bleiben enthaltene Ereignisse im neuen Bericht erhalten. Die Sortierung
+   berücksichtigt Datum, Spiel oder das höchste erkannte Ereignis pro Video.
+   Für alte Dateien ohne Erkennungsbericht zunächst „Szenen suchen“ verwenden.
+   Ein Wechsel des Videos setzt manuelle Änderungen an der Auswahl zurück.
+5. „Qualität“ zeigt die Anzahl später Ausgaben, geschätzte Wiederholungen,
+   auffällige Last, die Tonspuren und den Längenvergleich, soweit verfügbar.
+   Die Kurven benötigen einen zugehörigen DirectX-Bericht ab 0.9.0.
+
+Im Spiel
+1. Im Hauptfenster „Highlights“ öffnen. Zur Auswahl stehen die Erkennung
+   von Abschusssymbolen in Battlefield 6 und die deutsche Massaker-Anzeige
+   in Diablo IV. „Automatisch“ prüft bei Strg + Alt + F9 einmalig, ob das
+   Vordergrundprogramm bf6.exe, battlefield6.exe, Diablo IV.exe oder
+   DiabloIV.exe heißt. Wenn kein Name passt, bleibt die Erkennung aus.
+   Für den Start im Hauptfenster und für Instant Replay das Spiel direkt wählen.
+2. DirectX und Hardware-Encoder ohne Mauszeiger auswählen. Auf dem G9 für
+   Battlefield 6 zunächst volle Breite, 60 FPS und HEVC mit 40 Mbit/s testen.
+   Die gewählte Erkennung gilt für die gesamte laufende Sitzung. GDI kann
+   die Anzeige nicht live prüfen. Die Suche in der Galerie bleibt möglich.
+3. Für eine durchgehende Aufnahme „Markierte Szenen nach der Sitzung
+   exportieren“ einschalten. Vorlauf und Nachlauf z. B. auf 15 und 5 Sekunden
+   setzen. Mit Strg + Alt + F9 starten und stoppen. Die App merkt sich erkannte
+   Szenen auch ohne F8. Zusätzliche manuelle Marken sind weiterhin möglich.
+   Clips landen nach Sitzungsende im Unterordner „Clips“. Bei parallel
+   aktivem Replay erst den Puffer stoppen. Ohne Export bleiben die Marken
+   in der .Bericht.txt direkt neben der Aufnahme.
+4. Wer nur Instant Replay verwendet, kann „Bei reinem Replay erkannte
+   Szenen sichern“ einschalten. Danach Replay aktivieren. Nach einem Fund
+   wartet die App den Nachlauf ab und speichert das verfügbare Replay samt
+   Markierungen im Aufnahmeordner als MP4. Beispiel mit 30 Sekunden Puffer
+   und 5 Sekunden Nachlauf ergibt etwa 25 Sekunden vor dem Ereignis.
+   Das erfolgt in ganzen Segmenten. Der Nachlauf wird auf die Pufferdauer
+   abzüglich vier Sekunden begrenzt. Frühe Szenen oder sofortiges Beenden
+   können kürzere Videos ergeben. Nahe Ereignisse im Wartefenster teilen
+   sich einen Clip. Bei gleichzeitig laufender Aufnahme gilt Schritt 3.
+   Strg + Alt + F10 sichert den Puffer wie bisher von Hand.
+5. Speicherplatz beachten. Bei 40 Mbit/s benötigen 30 Sekunden ca. 150 MB.
+   Automatisch erkannte Clips können sich überlappen. Das Programm löscht
+   keine fertigen MP4. Gespeicherte Highlight-Optionen gelten auch nach Neustart.
+
+Grenzen und Datenschutz
+• Die Erkennung prüft ungefähr viermal pro Sekunde einen kleinen Teil der
+  sichtbaren Aufnahme. Bei BF6 werden Größe, Kontrast, Form und Abstand
+  der großen Abschusssymbole geprüft. Zwei oder mehr nebeneinander werden
+  zu einer gemeinsamen Marke zusammengefasst. Ein später hinzukommendes
+  Symbol kann einen Abschuss zu einem Doppel-Kill aufwerten. Assists mit
+  kleineren Symbolen sollen unberücksichtigt bleiben.
+• In Diablo IV sucht die App links nach dem Schriftbild „MASSAKER!“ und
+  dem Zählerbereich. Ziel ist eine Marke pro Serie. Es gibt keine Erkennung
+  einzelner Gegnertypen oder exakter Zählerwerte. Es wird kein Spielspeicher
+  gelesen und kein Code ins Spiel geladen. Keine Bilder gehen an Server.
+• Die Tests beziehen sich auf das sichtbare HUD der vorliegenden Aufnahmen.
+  Andere HUD-Größen, Sprachen, Auflösungen, Farben, verdeckende Kamerabilder
+  oder besondere Bildausschnitte können Fehlmarkierungen und Lücken verursachen.
+  Die Marke bezeichnet die sichtbare Anzeige. Sie kann zeitlich vom eigentlichen
+  Abschuss abweichen. Bei wichtigen Szenen zusätzlich Strg + Alt + F8 drücken.
+• Die App weist auf anhaltend hohe CPU- oder GPU-Last sowie ausbleibenden
+  Tonpegel hin, sofern Messwerte vorliegen. Ruhe im Spiel kann beabsichtigt
+  sein. Die Hinweise ändern keine Aufnahmeparameter. Der Rust-Weg liest
+  bei eingeschalteter Erkennung zusätzlich einen schmalen Helligkeitsstreifen.
+
+Seit 0.9.0   ·   Creator Edition
+
+Schnelltest für Battlefield 6
+1. Wähle im Hauptfenster „Voller Bildschirm“ und dein bewährtes Profil.
+   Über „Vorlagen“ kannst du die Bildrate, Bitrate und Skalierung ändern.
+   Gaming verwendet 60 FPS und auf dem G9 40 Mbit/s, YouTube 60 FPS und
+   60 Mbit/s. Streaming speichert eine lokale Begleitaufnahme mit 30 FPS
+   und 75 % Auflösung. Es gibt keinen Upload und keinen Livestream.
+2. Aktiviere bei Bedarf unter „Highlights“ den automatischen Export. Die
+   Auswahl wird gespeichert. Starte die Aufnahme mit Strg + Alt + F9.
+   Drücke nach einer guten Szene Strg + Alt + F8. Jeder Tastendruck setzt
+   eine Marke. Manuelle Marken funktionieren auch ohne Bilderkennung.
+3. Beende die Aufnahme mit Strg + Alt + F9. Bei aktivem Instant Replay
+   auch den Replay-Puffer stoppen. Erst nach Ende der Sitzung werden markierte
+   Szenen aus Live-Aufnahmen automatisch exportiert, ab Werk mit 15 Sekunden
+   davor und 5 Sekunden danach. An Dateigrenzen fallen Clips kürzer aus.
+   Während des Exports bricht Strg + Alt + F9 die weitere Verarbeitung ab.
+   Bereits fertige Dateien bleiben erhalten. Replays kannst du manuell schneiden.
+
+Galerie und Schnitt
+• Öffne „Galerie & Schnitt“ nach der Sitzung. Die Liste enthält lokale MP4
+  im Aufnahmeordner und in dessen Unterordner „Clips“. Das Programm ist für
+  eigene Game-Capture-Aufnahmen mit fester Bildrate ausgelegt. Verwende
+  vertrauenswürdige Quelldateien und aktuelle Videowerkzeuge.
+• Wähle ein Video. Nutze den Zeitregler und die beiden Einzelbildtasten.
+  „[ Start“ und „Ende ]“ schließen jeweils das angezeigte Bild ein.
+  „Clip speichern“ legt eine neue MP4 im Unterordner „Clips“ an. Der Export
+  kodiert das Bild neu und bevorzugt einen verfügbaren HEVC-Encoder. Das
+  Format kann sich ändern. Die Auflösung und die Anzahl der Tonspuren
+  werden geprüft. Die Originalaufnahme bleibt unverändert.
+• Markierungen aus dem gleichnamigen Bericht sind über die Sternliste
+  erreichbar. Änderungen in der Galerie gelten für die aktuelle Auswahl.
+  „Alle Highlights“ speichert pro Marke eine MP4 mit wählbarem Vor- und
+  Nachlauf. Kopiere beim Verschieben immer auch die .Bericht.txt mit.
+• Unter dem Video zwischen Bildausgabe und Systemlast umschalten.
+  Ein Klick in die Kurve springt zur entsprechenden Stelle. Die Kurven
+  zeigen neue und verspätete Aufnahmebilder je Sekunde bzw. gemessene
+  CPU- und GPU-Auslastung. Das sind keine Spiel-FPS. Fehlende Messwerte
+  bleiben offen. Ältere Aufnahmen, GDI, gerettete Videos und exportierte
+  Ausschnitte können ohne Kurven angezeigt werden.
+
+Webcam und Ton
+• Die Kamera ist beim Programmstart aus. Unter „Webcam & Ton“ ein Gerät
+  auswählen, das CAM-Feld verschieben, Breite und Deckkraft wählen. Die
+  Positionsvorschau ist ein Platzhalter. DirectX ohne Mauszeiger verwenden.
+  Die Kamera wird bei Aufnahme oder Replay eingeblendet und ist fest im
+  Video enthalten. Die Auswahl gilt auch beim nächsten Start per Taste
+  bis zum Ausschalten der Kamera in der App oder bis zum Programmende.
+• Für zwei AAC-Spuren im Hauptfenster Systemton und Mikrofon aktivieren
+  und unter „Webcam & Ton“ die Trennung einschalten. Spur 1 ist der
+  Systemton, Spur 2 das Mikrofon. Ohne Trennung bleibt der bisherige Mix.
+  Die Galerie spielt nur die erste Spur. Zur separaten Bearbeitung beide
+  Spuren in ein geeignetes Schnittprogramm importieren. Vor einer langen
+  Aufnahme Mikrofonpegel und Kameraposition mit einer kurzen Probe prüfen.
+
+Seit 0.8.0   ·   Gaming und Leistung
+
+Diablo IV auf dem Samsung G9
+
+1. Im Spiel an eine gut sichtbare Stelle gehen. In Game Capture den
+   richtigen Monitor und „Smart · Nur schwarze Ränder“ wählen. Für den
+   ersten Versuch HEVC NVENC, 60 FPS und 40 Mbit/s verwenden. Für den
+   Rust-Weg DirectX aktivieren und den Mauszeiger ausgeschaltet lassen.
+2. „Bereich prüfen“ blendet Game Capture kurz aus. Die Messung beim
+   Aufnahmestart zählt. Im Spiel mit Strg + Alt + F9 starten. Während
+   Smart prüft, wird das Overlay vorübergehend ausgeblendet. Erneutes
+   Drücken bricht die Wartezeit ab. Die Aufnahme beginnt erst danach.
+3. Smart wartet bis zu 45 Sekunden auf fünf ausreichend helle Bilder.
+   Vor dem Zuschneiden prüft es beide Seiten sowie die Ecken. Es
+   berücksichtigt auch sehr kleine Details. Bei unterschiedlichen
+   Messungen nimmt es den kleinsten sicheren Rand, bei Unsicherheit
+   die volle Fläche. Ein kleiner Schutzabstand bleibt stehen, auf
+   5120 Pixel Breite 12 Pixel je Seite zusätzlich. Aus vollständig
+   schwarzen Rändern von je 400 Pixeln werden so 4344 × 1440 Pixel
+   Video einschließlich Reserve. Die Position des Wasserzeichens
+   richtet sich nach dem fertigen Video. Bei Smart-Screenshots zählt
+   nur das Einzelbild zum Tastendruck, ohne zusätzliche Reserve.
+4. Eine dunkle Szene, ein Intro oder ein Menü kann die Messung beeinflussen.
+   Die Fläche bleibt für die gesamte Sitzung fest. Wenn ein Spiel später
+   breiter wird, die Sitzung samt Replay beenden und neu starten. Wer
+   wirklich jeden Monitorpixel behalten möchte, wählt „Voller Bildschirm“.
+   Die bisherigen Bildbereiche sind weiterhin auswählbar.
+5. In Battlefield 6 zuerst „Voller Bildschirm“ und „Oben links“ für das
+   Wasserzeichen testen. Für ein verdecktes Overlay den randlosen
+   Fenstermodus oder den zweiten Monitor verwenden.
+
+Spielprofile automatisch laden
+
+• Gewünschte Einstellungen wählen, mit „Speichern …“ als Spielprofil
+  ablegen. Unter „Automatik …“ die tatsächliche Spiel-EXE auswählen
+  oder ihren Dateinamen eintragen. Das passende Profil auswählen und
+  übernehmen. Weitere Spiele auf dieselbe Weise zuordnen. Zum Entfernen
+  eine vorhandene Zuordnung wählen, das Kästchen ankreuzen und übernehmen.
+• Strg + Alt + F9 im Spiel startet eine neue Sitzung mit dem zugeordneten
+  Profil. Die App prüft einmalig den EXE-Namen im Vordergrund. Sie startet
+  keine Programme. Gleichnamige EXE-Dateien werden gleich behandelt.
+  Ohne Treffer oder wenn Windows den Namen nicht liefert, gilt die aktuelle
+  Auswahl. Start per Schaltfläche und ein bereits laufendes Replay verwenden
+  die gewählten Einstellungen. Für Replay deshalb das Profil vorher laden.
+• Ein ausgeschaltetes Mikrofon bleibt bei automatischer Auswahl aus.
+  Systemton, Monitor und Bereich folgen dem ausgewählten Profil, auch
+  wenn dort andere Anwendungen zu sehen oder zu hören sind. Beim Ende
+  der Sitzung stellt die App die vorherigen Einstellungen wieder her.
+• Die Datei Spielautomatik.json liegt lokal neben dem Ordner Spielprofile
+  unter %LOCALAPPDATA%\SaarOSS\Game Capture. Vorhandene Profile bleiben
+  erhalten. Ein Profil mit dem neuen Bildbereich Smart ist für ältere
+  Versionen nicht lesbar. Die Automatik ist anfangs leer.
+
+Messwerte und Overlay
+
+• „Overlay & Logo“ bietet freie Position, Schriftgröße, Abstand und
+  Hintergrunddeckkraft von 20 bis 100 Prozent. CPU, GPU, VRAM, RAM,
+  Temperaturen und Aufnahmeleistung lassen sich einzeln einblenden.
+  Die Aufnahme- und Tonanzeige bleiben bei sichtbarem Overlay aktiv.
+  Zum Behalten der Auswahl ein neues Profil speichern.
+• GPU-Temperatur über NVML bei eindeutig zuordenbarer NVIDIA-Karte.
+  CPU-Temperatur über einen passenden CPU-Sensor eines bereits laufenden
+  Libre Hardware Monitor mit WMI. Die App installiert keine Treiber.
+  Fehlende Messwerte erscheinen als Strich. Die Anzeige aktualisiert
+  sich im Hintergrund. Temperaturdaten können zeitverzögert sein.
+
+Highlights und Bericht
+
+• Während der Aufnahme mit Strg + Alt + F8 oder „★ Highlight“ markieren.
+  Die Anzeige bestätigt die Marke. Beim reinen Replay die Szene rechtzeitig
+  mit Strg + Alt + F10 sichern. Marken außerhalb des gesicherten Zeitfensters
+  entfallen. Sie erzeugen keine eigenen Videoclips. Eine frühere Belegung
+  von Strg + Alt + F8 für Screenshots hat Vorrang. Dann „Taste ändern“ nutzen.
+• Zu jeder neuen MP4 legt die App eine gleichnamige .Bericht.txt an.
+  „Bericht“ zeigt die letzte Auswertung an. MP4 und Bericht zusammen
+  aufbewahren. In „Replay-Bild“ bei ausgeschaltetem Replay die gespeicherte
+  MP4 auswählen und oben über „★ Highlights“ direkt zu einer Marke springen.
+  Die Marken sind auf den Clip bezogen. GDI verwendet geschätzte Zeiten.
+  Bis zum Export liegen die Marken im Arbeitsspeicher. Bei einem Absturz
+  lässt sich das Video gegebenenfalls retten, die Marken gehen verloren.
+• Der Bericht enthält Dateiformat, Spurlängen, gemessene mittlere Bildrate,
+  Leistungswerte der gesamten Sitzung und Hinweise bei Auffälligkeiten.
+  Er prüft MP4-Metadaten. Eine vollständige Bildanalyse oder Messung der
+  Spiel-FPS findet dabei nicht statt. Bei einem Fehler beim Schreiben
+  des Berichts bleibt die MP4 erhalten. Die Textdatei kann den Profilnamen
+  und technische Angaben enthalten. Vor einer Weitergabe prüfen.
+
+Seit 0.7.0  ·  Spielprofile und Leistungsprüfung
+
+Schnellstart
+
+1. Im Aufnahmeprofil den Monitor und den Bildbereich wählen. Die Bildrate
+   ist der gewünschte Zielwert. Für den ersten Versuch 60 FPS beibehalten.
+2. „Empfehlung“ prüft den Encoder mit bewegten Testbildern. Während der
+   Messung kann die GPU stark ausgelastet werden. Am besten vor dem Spiel
+   ausführen. Die App startet dafür keine Bildschirm- oder Tonaufnahme.
+3. Der Vorschlag berücksichtigt die zum Monitor gehörende Grafikkarte,
+   die erfolgreich geprüften Encoder, die Bildbreite, die gewählte Bildrate
+   und die gemessene Verarbeitungsgeschwindigkeit. Für die Schätzung muss
+   der Testdurchsatz mindestens 20 % über der Zielrate liegen. Dies ist
+   keine Garantie für das spätere Spiel. Bei geeigneter NVIDIA-Hardware
+   vergleicht die App zusätzlich Rust und C# mit einer bewegten Testszene.
+   Bei Bedarf versucht sie die 75-%-Skalierung. Die App behält den
+   gewählten Bildbereich bei. Erst „Übernehmen“ ändert die Einstellungen.
+4. Über „Overlay & Logo“ Position und Schriftgröße der Leistungsanzeige
+   wählen. Du kannst die Anzeige in der kleinen Vorschau mit der Maus
+   verschieben. Der Randabstand gilt für die festen Positionen. Mit
+   Strg + Alt + F11 die Anzeige unabhängig von der Aufnahme kontrollieren.
+   Das zweizeilige Wasserzeichen im Video lässt sich vor der Sitzung an
+   eine von sechs Stellen legen. Die Wahl gilt auch für das Replay.
+5. „Speichern …“ legt ein neues Profil unter dem eingegebenen Spielnamen
+   an. Varianten erhalten eigene Namen. Zum Aktivieren in der Liste auswählen
+   und „Laden“ anklicken. Für den automatischen Start per Taste siehe oben. Das Laden startet keine Aufnahme. Bevor ein gespeichertes
+   Profil das ausgeschaltete Mikrofon aktiviert, fragt das Programm nach.
+6. Profile bleiben lokal in %LOCALAPPDATA%\SaarOSS\Game Capture\Spielprofile.
+   Die JSON-Dateien speichern auch Ton und Overlay. Der Aufnahmeordner,
+   der FFmpeg-Pfad und die globalen Tasten werden nicht pro Spiel geändert.
+   Zur Sicherung diesen Unterordner kopieren. Für die Rückkehr zur vorherigen
+   Version den bisherigen Programmordner behalten und 1.0.0 RC1 schließen.
+
+Beispiele für 5120 × 1440
+
+• Battlefield 6 im randlosen Fenster mit „Voller Bildschirm“ probieren.
+  Das Wasserzeichen oben links testen, damit unten rechts Platz für die
+  Munition bleibt. Falls das Spiel die Leistungsanzeige verdeckt, kann sie
+  weiterhin auf den zweiten Monitor wechseln.
+• Für Diablo IV im laufenden Spiel „Automatisch · Spielbereich“ verwenden.
+  Vor dem Intro kann „3:1 · Auf Spielbereich warten“ sinnvoll sein, sofern
+  der eigentliche Spielbereich 4320 × 1440 Pixel groß ist.
+• Zwei Profile anlegen und den jeweiligen Namen vor der Aufnahme laden.
+
+Bildraten, Ton und Leistung
+
+• Die Auswahl umfasst 30, 40, 60, 90 und 120 FPS. 90 und 120 FPS zuerst
+  bei kleinerer Auflösung mit einem kurzen Testclip prüfen. Bei diesen
+  Bildraten erfolgt vor dem Start ein zusätzlicher Test mit kurzer MP4.
+  Eine hohe Monitorfrequenz allein sagt wenig über die Encoderleistung aus.
+• Der DirectX-Ton arbeitet mit 48 kHz. Bei 90 FPS wechselt die Anzahl
+  zwischen 533 und 534 Stereo-Samplepaaren pro Bild. MP4-Export und
+  Pufferrettung verwenden dafür eine Zeitbasis von 90.000 Einheiten/s.
+• Der Rust-Weg baut den AVI-Block beim Kopieren der komprimierten Daten
+  auf. Ton und Bild gehen mit einem gemeinsamen Schreibaufruf an FFmpeg.
+  Die Bilddiagnose prüft weiterhin 96 Zeilen.
+• Bei mehr als 10 % verspäteten Ausgaben in drei aufeinanderfolgenden
+  DirectX-Messintervallen erscheint eine Empfehlung. Die App ändert weder
+  die laufende Aufnahme noch die Spieleinstellungen.
+• Die Auswahl bevorzugt einen passenden Encoder der Grafikkarte, an der
+  der Aufnahmebildschirm hängt. AMD AMF und Intel QSV werden zusätzlich
+  mit einer kurzen MP4 und einem Dekodiertest geprüft. Wenn das bevorzugte
+  Geschwindigkeitsprofil scheitert, testet die App die Standardoptionen.
+  Verfügbarkeit und Geschwindigkeit hängen von Hardware, Treiber und FFmpeg ab.
+
+Seit 0.6.3  ·  Leistungsanzeige auf dem Spielmonitor oder einem zweiten Bildschirm
+
+1. Im Aufnahmeprofil den Bildschirm mit dem Spiel wählen.
+2. Oben neben „Overlay“ die Anzeige auf „Spielmonitor“ lassen. Mit
+   Strg + Alt + F11 lassen sich CPU, GPU und VRAM bereits vor der Aufnahme
+   prüfen. Der erste Messwert erscheint nach kurzer Wartezeit. Im Leerlauf
+   kann bei mehreren Grafikkarten die GPU-Zuordnung fehlen.
+3. Im Spiel möglichst den randlosen Fenstermodus wählen. Nach einem
+   Fensterwechsel positioniert die App die Anzeige erneut, ohne das
+   Spiel zu aktivieren oder die Tastatureingabe umzuleiten.
+4. Bleibt die Anzeige verdeckt, oben neben „Overlay“ den zweiten Monitor
+   wählen. „Monitor 1“ bezeichnet hier den Hauptmonitor. Die Auflösung
+   steht im Hinweis der jeweiligen Auswahl. Der Wechsel ist auch während
+   der Aufnahme möglich und ändert weder Bildbereich noch Aufnahmemonitor.
+   Die Auswahl gilt für die aktuelle Programmsitzung.
+5. Das Overlay ist ein eigenes Windows-Fenster und kann insbesondere
+   im exklusiven Vollbild verdeckt bleiben. Die App fordert Windows auf,
+   die Anzeige von der Aufnahme auszunehmen. Im Spiel selbst erzeugte
+   Leistungswerte und andere Spielelemente können im Video erscheinen.
+
+Seit 0.6.2  ·  Schwarze Seitenränder und schmale Intros
+
+• Im laufenden Spiel „Automatisch · Spielbereich“ wählen und mit
+  „Bereich prüfen“ kontrollieren. Zum Start im Spiel Strg + Alt + F9 drücken.
+  Die Automatik prüft den Bereich beim Start der Sitzung erneut.
+• Auf einem 5120 × 1440 breiten Monitor mit 400 schwarzen Pixeln je Seite
+  bleiben 4320 × 1440 Pixel erhalten. Die Automatik prüft beide Ränder
+  einschließlich aller Ecken. Auch ein kleiner heller Hinweis am Rand
+  kann dazu führen, dass die App das ganze Bild behält.
+• Auf Monitoren breiter als 3:1 lässt die Automatik mindestens die dreifache
+  Bildhöhe als Breite stehen. Bei einem schmaleren Intro startet sie in voller
+  Breite. Bei Monitoren über 2:1 bis einschließlich 3:1 bleiben mindestens
+  90 % der Breite erhalten. Über 2:1 bleibt stets die volle Höhe erhalten.
+• Bei einem 16:9-Intro auf 32:9 nimmt die Automatik die gesamte Fläche auf.
+  Sollen die Balken im späteren 3:1-Spiel entfallen, erst im Spiel starten
+  oder „3:1 · Auf Spielbereich warten“ wählen. Diese Einstellung nimmt den
+  Vorspann nicht auf, solange noch keine passenden Seitenränder vorliegen.
+• Die Prüfung erfolgt vor der Aufnahme. Während einer laufenden Aufnahme
+  oder eines aktiven Replays bleibt der Ausschnitt unverändert. Kann sich
+  das Bild später verbreitern, wähle vor dem Start „Voller Bildschirm“.
+• Die festen Modi 16:9 und 3:1 schneiden unabhängig vom Inhalt zu. Ein
+  Hinweis unter „Live-Aufnahme“ macht darauf aufmerksam.
+• Zum Prüfen mit künstlichen Bildern in PowerShell im Ordner Portable
+  den Befehl ausführen und die erzeugte Bildtest-Textdatei lesen.
+  Start-Process .\SaarOSS-Game-Capture.exe -ArgumentList '--bildtest Testbilder' -Wait
+
+Seit 0.6.1  ·  DirectX nach einem Anzeigewechsel wieder verbinden
+
+• Für einen ersten Test mit Battlefield öffne das Spiel im randlosen
+  Fenstermodus, wähle den richtigen Monitor und „Voller Bildschirm“.
+  Wechsle zurück ins Spiel und starte dort mit Strg + Alt + F9. Warte,
+  bis die Anzeige stabil ist. Strg + Alt + F9 beendet den Test.
+• Bei 0x887A0026 verliert Windows die Verbindung zur bisherigen Bildquelle.
+  Die App verwirft diese Quelle und versucht bis zu sechs Sekunden lang,
+  dieselbe Anzeige auf derselben Grafikkarte mit gleichem Bildbereich
+  wieder zu öffnen. Im Overlay erscheint währenddessen ein Hinweis.
+  Unter „Bilddiagnose“ stehen die Zahl der Versuche und die erfolgreichen
+  Wiederverbindungen. Das gilt für beide DirectX-Aufnahmewege.
+• Fehlt schon das erste Bild, beginnt die Aufnahme erst, wenn Bilddaten
+  vorliegen. Fällt die Quelle später kurz aus, wiederholt die App das letzte
+  gültige Bild. Der Ton läuft mit der bisherigen Zeitachse weiter. Die
+  fehlenden Spielbilder lassen sich im Nachhinein nicht wiederherstellen.
+• Bei dauerhaftem Ausfall stoppt die App und versucht, die bisherige
+  Aufnahme zu sichern. Lesbare Replay-Abschnitte bleiben im Puffer.
+  Dateien ohne Bilddaten bleiben unangetastet. Wechselt die Auflösung,
+  prüfe die Anzeige über „Hardware prüfen“ und starte die Aufnahme neu.
+• Der Modus „3:1 · Auf Spielbereich warten“ ist für passende schwarze
+  Seitenränder gedacht. Er kann bereits bei der Charakterauswahl starten.
+  Für einen festen mittigen Ausschnitt beim G9 wähle „3:1 · Mitte“.
+  „16:9 · Mitte“ schneidet bei einem breiteren Spielbild links und rechts
+  Inhalte ab. Dazu können die Minikarte und der Chat gehören.
+
+Seit 0.6.0  ·  Spielbereich, Live-Werte und direkter Vergleich
+
+Schnellstart für 32:9 mit einem mittigen 3:1-Spiel
+
+• Wähle HEVC · NVIDIA NVENC, DirectX ohne Mauszeiger und „Rust · GPU direkt“.
+  Starte mit 60 FPS, 40 Mbit/s, Systemton +4 dB und voller Auflösung.
+  Lass „Beim Start minimieren“ aktiv, wenn du aus dem Fenster startest.
+• Unter Bildbereich wählst du „3:1 · Auf Spielbereich warten“. Starte mit
+  Strg + Alt + F9. Die App prüft lokal mehrere Bilder auf passende stabile
+  Seitenränder und wartet höchstens 90 Sekunden. Die Prüfungen speichern
+  keine Bilder. Erst nach der Erkennung beginnt die eigentliche Aufnahme.
+  Bei 5120 × 1440 bleiben 4320 × 1440 mit je 400 Pixeln Abstand zum Rand.
+  Das Wasserzeichen wird innerhalb dieses Ausschnitts platziert.
+• Dieser Modus erkennt das Seitenverhältnis. Auch ein Menü mit passenden
+  Rändern kann den Start auslösen. Er erkennt keinen Spielprozess. Bei
+  ausbleibender Erkennung beginnt keine Aufnahme. Zum Abbrechen erneut
+  Strg + Alt + F9 drücken. Dies gilt auch beim Aktivieren des Replays.
+  Für einen Sofortstart mit festem Ausschnitt verwende „3:1 · Mitte“.
+  Screenshots prüfen in beiden Wartemodi die Ränder zum Tastendruck.
+• Die bisherige Automatik bleibt voreingestellt. Wenn du das Intro
+  mit aufnehmen willst, wähle „Voller Bildschirm“. Nach dem Start bleibt
+  das Format für die laufende Sitzung einschließlich Replay fest.
+
+Messwerte verstehen
+
+• Bei DirectX zählt FPS die an FFmpeg übergebenen Ausgabebilder je Sekunde.
+  „neu/s“ zählt neu gelieferte DirectX-Bilder je Sekunde und „Wdh“ die
+  Wiederholungen im letzten Messintervall von etwa einer Sekunde. Die
+  Bilddiagnose trennt dieses Intervall vom Durchschnitt der Sitzung.
+  In GDI stehen diese DirectX-Zähler nicht zur Verfügung.
+• Die zweite Overlay-Zeile zeigt CPU und GPU für das System sowie den
+  belegten dedizierten Grafikspeicher in GiB. Windows liefert die Last der
+  am stärksten ausgelasteten GPU-Engine pro Adapter. Bei fehlenden Werten
+  und eindeutig zugeordneter NVIDIA-GPU fragt die App über die NVML des
+  installierten Treibers die GPU-Last und den Speicher ab. Die Messmethoden
+  unterscheiden sich. „–“ steht für einen nicht verfügbaren Wert.
+  Die Abfrage läuft einmal pro Sekunde getrennt vom Aufnahmethread.
+• „Vergleich“ prüft C# und Rust mit derselben bewegten Testszene ohne
+  Bildschirm- oder Tonaufnahme. Die gewählte Einstellung bleibt erhalten.
+  Bei 60 FPS zählt jeder Weg 240 Bilder nach dem Aufwärmen. Vergleiche
+  Verspätungen und CPU-Zeit von Anwendung und FFmpeg zusammen. P95 gibt an,
+  wie lange die Übergabe bei 95 % der Testbilder höchstens dauert. Beim
+  direkten Weg schließt das bereits die Arbeit von NVENC ein.
+  „Auto-Test“ verwendet weiterhin ein einfacheres Muster und wählt einen
+  Aufnahmeweg. Beide Tests ersetzen keinen direkten Vergleich im Spiel.
+
+Seit 0.5.0  ·  GPU direkt für HEVC auf NVIDIA
+
+Unter „Aufnahmeweg“ ist C# als Standard voreingestellt. Für einen ersten
+Vergleich auf dem G9 wähle „3:1 · Mitte“, wenn das Spiel genau die mittleren
+4320 × 1440 Pixel belegt. Bei einem Spiel über die ganze Breite wähle
+„Voller Bildschirm“. Starte mit 60 FPS und 40 Mbit/s.
+
+• Wähle HEVC · NVIDIA NVENC. Aktiviere „DirectX bevorzugen“ und lasse
+  „Mauszeiger“ aus. Bei anderen Kombinationen ist die Auswahl gesperrt.
+• Wähle „Rust · GPU direkt“ für einen manuellen Versuch. Die DLL muss
+  neben der EXE bleiben. Zur Nutzung ist keine Rust-Installation nötig.
+• „Auto-Test“ prüft C# und GPU direkt mit bewegten Testbildern. Während
+  des Tests läuft keine Bildschirm-, Ton- oder Mikrofonaufnahme. Die
+  Anwendung vergleicht vier Abschnitte in der Reihenfolge C#, Rust, Rust,
+  C#. Pro Abschnitt dient eine Sekunde zum Aufwärmen. Danach misst sie
+  zwei Sekunden. Sie wählt einen Aufnahmeweg für den laufenden Programmstart.
+  Bei automatischem Bildbereich nutzt sie die maximal mögliche Auflösung.
+  Nach einer Profiländerung kannst du den Test erneut starten.
+• Zuerst zählt, wie oft die Übergabe an FFmpeg nach dem nächsten Sollzeitpunkt
+  endete. Bei Gleichstand wählt der Test Rust bei über 5 % kürzerer P95-Zeit
+  oder bei höchstens 5 % längerer P95-Zeit und über 10 % weniger gemeinsamer
+  CPU-Zeit von App und FFmpeg. Sonst bleibt C# gewählt. Die Zeitmessung
+  endet bei der Übergabe an FFmpeg. Der Standardweg kann parallel zur
+  Kodierung weiterarbeiten, der direkte Weg wartet zuvor auf NVENC.
+  Die Auswahl ist eine Orientierung für dieses Profil. Für die Spielflüssigkeit
+  zählt der Vergleich im Spiel. Der Test misst keine Spiel-FPS.
+• „Leistungstest“ behält die bisherige separate FFmpeg-Prüfung bei.
+• Beim Start einer Aufnahme zeigt das Fenster den aktiven Weg an.
+  „Rust“ im Spiel-Overlay steht für GPU direkt, „DX“ für DirectX im
+  Standardweg. Die Bilddiagnose zeigt zusätzlich die mittlere Menge der
+  Videodaten, die pro Bild an FFmpeg geht. Das ist keine Dateigröße.
+• Bei der direkten Aufnahme erzeugt der Shader eine NV12-Textur mit
+  Wasserzeichen und gegebenenfalls verkleinertem Bild. Die Rust-DLL
+  steuert NVENC über einen kleinen C-Adapter. Die vollständige Textur
+  bleibt auf der GPU. Für die Diagnose werden 96 Helligkeitszeilen
+  ausgelesen. Komprimierte HEVC- oder AV1-Daten und optional PCM-Ton gelangen zu
+  FFmpeg. FFmpeg übernimmt AAC, Segmentierung und MP4-Ausgabe.
+• Die EXE prüft die SHA-256-Summe der DLL vor dem Laden. Bei fehlender,
+  unpassender oder nicht nutzbarer DLL bzw. bei einer fehlgeschlagenen
+  NVENC-Initialisierung versucht die Anwendung vor dem ersten Bild den
+  bisherigen Aufnahmeweg. Die Bilddiagnose nennt den Grund. Bei einem
+  Fehler während der Aufnahme bleibt die Pufferrettung verfügbar. Es gibt
+  keinen automatischen Encoderwechsel in einem laufenden Clip.
+• Schneide vor einer wichtigen Sitzung einen kurzen Testclip mit Ton mit.
+  Prüfe die Wiedergabe im gewünschten Editor. Ein Treiberwechsel, eine
+  andere FFmpeg-Version und die Spielelast können das Ergebnis ändern.
+
+Bisherige Funktionen seit 0.4.0
+
+Für den Samsung G9 mit Diablo IV
+
+1. Starte das Spiel im randlosen Fenster. Wähle den G9 als Bildschirm.
+2. Wenn das Spiel wie im bisherigen Test in der Mitte 4320 × 1440 Pixel
+   einnimmt, wähle „3:1 · Mitte“. Damit entfallen außen je 400 Pixel.
+   Wähle „Voller Bildschirm“, wenn das Spiel über die ganze Breite reicht.
+3. HEVC · NVIDIA NVENC, 60 FPS und 40 Mbit/s sind ein guter Ausgangspunkt.
+   Lass „DirectX bevorzugen“ aktiv und Mauszeiger sowie 75 % zunächst aus.
+4. Nimm mit Strg + Alt + F9 eine bewegte Szene für etwa 30 Sekunden auf.
+   Stoppe mit derselben Kombination. Klicke oben auf „Bilddiagnose“.
+   Die Werte der letzten Sitzung bleiben bis zur nächsten Sitzung oder
+   bis zum Beenden des Programms abrufbar.
+
+Bilddiagnose
+
+Bei DirectX wartet die App auf ein frisches Bild, solange im aktuellen
+Bildtakt noch Zeit dafür ist. Bei 60 FPS sind das höchstens 8 Millisekunden
+ab dem zweiten Bild. Für die Verarbeitung bleibt ein Zeitpuffer. Falls kein
+neues Bild eintrifft, wird das letzte Bild erneut ausgegeben. Die Zeitachse
+für Bild und Ton bleibt dabei gleich. Die Zielrate ist keine Garantie für
+ebenso viele unterschiedliche Spielbilder.
+
+• „Neu“ zählt von DirectX übernommene Bilder. „Wdh“ zählt, wie oft während
+  des letzten Messintervalls das vorherige Bild erneut ausgegeben wurde.
+• Die geschätzten Bildwechsel beruhen auf dem Vergleich der Helligkeitswerte
+  in 96 Bildzeilen. Unterschiede zwischen den Zeilen oder reine Farbwechsel
+  können fehlen. Auch ein bewegtes Menü gilt als Bewegung.
+• Zeitlimit, Mausbewegungen und verspätete Ausgaben werden getrennt gezählt.
+  Standbilder können viele Wiederholungen erzeugen. Vergleiche deshalb
+  möglichst die gleiche Spielsituation. Bei GDI stehen diese Werte nicht
+  zur Verfügung. Sie messen weder die Hz des Monitors noch die Spiel-FPS.
+
+Start mit schwarzen Rändern
+
+„Automatisch · Spielbereich“ prüft bei sehr breiten Monitoren bis zu elf
+Bilder. Bei Unsicherheit bleibt der volle Bereich erhalten. Ist noch ein
+Ladebild zu sehen, kannst du „Auf Seitenränder warten“ wählen. Diese Option
+wartet beim Start von Aufnahme oder Replay bis zu 45 Sekunden auf stabile,
+symmetrische Seitenränder. Erst danach beginnt die Aufnahme. Mit Strg + Alt
++ F9 oder „Warten abbrechen“ brichst du ab. Nach Ablauf der Frist startet
+keine Aufnahme. „Bereich prüfen“ führt nur den kurzen Test aus. Einmal
+gestartet, ändert die Aufnahme ihren Bildausschnitt während der Sitzung nicht.
+
+Wenn F10 zu spät kommt
+
+• Aktiviere Instant Replay vor dem Spielen. „Replay-Bild“ erstellt eine
+  temporäre MP4 der letzten bis zu 30 vollständig geschriebenen Sekunden.
+  Die eingestellte Replay-Dauer begrenzt das Zeitfenster. Der neueste
+  angefangene Abschnitt ist noch nicht enthalten. Zum Sichern des gesamten
+  Replays bleibt Strg + Alt + F10 verfügbar.
+• Der Puffer läuft weiter. Offene Fenster im Aufnahmebereich können deshalb
+  ebenfalls mit aufgenommen werden. Bei zwei Bildschirmen empfiehlt sich
+  der zweite Bildschirm für die Bedienung.
+• Ohne aktives Replay öffnet „Replay-Bild“ die Dateiauswahl für eine lokale
+  MP4. Verwende eine gespeicherte Aufnahme mit konstanter Bildrate.
+• Ziehe den Schieberegler zur passenden Stelle. Mit den Pfeiltasten gehst du
+  jeweils ein Bild vor oder zurück. Strg + Pfeil springt etwa eine Sekunde.
+  „PNG speichern“ speichert das Bild in Videoauflösung unter Screenshots.
+  Das eingebrannte Wasserzeichen bleibt erhalten. F10 erfasst dagegen das
+  sichtbare Bild direkt und unabhängig von der Videoauflösung.
+• Beim Schließen wird die temporäre MP4 unter SaarOSS-Puffer im Unterordner
+  Bildauswahl-… entfernt. Nach einem Absturz kann dort eine Kopie verbleiben.
+  Bereits gespeicherte MP4-Dateien bleiben unverändert.
+
+AV1 bei geeigneter Hardware
+
+„AV1 · Rust / NVENC“ nutzt auf geeigneten NVIDIA-Karten den eingebauten
+Rust-Weg über die mitgelieferte DLL. Dafür DirectX einschalten und den
+Mauszeiger auslassen. Der Eintrag setzt einen bestandenen Kodier- und
+Dekodiertest voraus. FFmpeg und FFprobe bleiben für Ton, MP4 und Prüfung
+erforderlich. Weitere AV1-Einträge hängen von FFmpeg und der erkannten
+Hardware ab. Vor längeren Aufnahmen einen kurzen Clip in der eigenen
+Schnittsoftware öffnen. Als Alternative steht auf dem Test-PC HEVC bereit.
+
+Direkte Screenshots
+
+1. Starte Game Capture, wähle den Bildschirm und wechsle ins Spiel. Drücke
+   kurz F10, wenn die gewünschte Szene zu sehen ist. Game Capture darf
+   minimiert sein. Videoaufnahme und Instant Replay können an oder aus sein.
+   Für Screenshots brauchst du weder FFmpeg noch SaarOSS Video Studio Pro.
+2. Unter „Screenshots“ öffnet „Bilder öffnen“ den Unterordner Screenshots
+   im gewählten Aufnahmeordner. Die Bilder sind verlustfreie PNG-Dateien
+   mit Datum und Uhrzeit. Die App fügt im PNG kein Wasserzeichen hinzu.
+   Bei eingeblendetem Status-Overlay erscheint nach dem Speichern „✓ PNG“.
+3. Über „Taste ändern“ drückst du einmal die gewünschte neue Taste oder
+   Kombination. Beispiele sind F8 und Strg + Umschalt + S. Für Buchstaben
+   und Ziffern in der oberen Reihe brauchst du Strg oder Alt. F12 und die
+   vier Kürzel für Highlight, Video, Replay und Overlay sind reserviert. Esc bricht ab,
+   Rücktaste oder Entf deaktiviert das Kürzel. Zum Zurücksetzen erneut
+   „Taste ändern“ und dann F10 drücken.
+4. Eine geänderte Belegung bleibt für das aktuelle Windows-Konto gespeichert.
+   Die Datei liegt unter %LOCALAPPDATA%\SaarOSS\Game Capture\Screenshot-Taste.txt.
+   Beim Wechsel prüft die App zuerst die neue Taste. Lehnt Windows sie ab,
+   bleibt die bisherige Belegung aktiv. Ist das Kürzel schon beim Programmstart
+   belegt, steht in der Zeile „Aus“. Wähle eine freie Taste. Im Spiel kann
+   eine Taste unabhängig von Windows ebenfalls belegt sein.
+
+Das Kürzel gilt systemweit, solange die App läuft. Alle sichtbaren Fenster
+und Benachrichtigungen im gewählten Bereich können im Bild erscheinen.
+Bei exklusivem Vollbild oder schwarzen Bildern den randlosen Fenstermodus
+ausprobieren. Geschützte Inhalte und HDR können abweichend erscheinen.
+Während die App ein Bild speichert, ignoriert sie weitere Auslösungen.
+
+Bildbereich und Auflösung
+
+• Für einen Screenshot zählt die volle Auflösung des gewählten Ausschnitts.
+  Die 75-%-Option wirkt nur auf Video und Replay. „3:1 · Mitte“ erzeugt auf
+  einem 5120 × 1440 großen Bildschirm ein PNG mit 4320 × 1440 Pixeln.
+• „Automatisch · Spielbereich“ prüft bei jedem Screenshot das aktuelle Bild
+  auf schwarze Ränder. Der Ausschnitt kann deshalb vom Video abweichen.
+  Bei dunklen Szenen können Ränder stehen bleiben oder Details fehlen.
+  „Voller Bildschirm“ behält den gesamten gewählten Monitor im Bild.
+• Strg + Alt + F10 speichert wie bisher ein aktiviertes Replay.
+
+Rückkehr zur vorherigen Version
+
+Version 1.0.0 RC1 schließen und die bisherige EXE im eigenen Ordner starten.
+0.9.6 verwendet dieselbe Screenshot-Taste. Alle bereits
+gespeicherten Bilder und Videos bleiben erhalten.
+
+Spielbereich und Leistung bei Videos
+
+1. Starte das Spiel am besten im randlosen Fenstermodus. Warte, bis die
+   eigentliche Spielszene sichtbar ist. Wähle im Programm den richtigen
+   Monitor. „Automatisch · Spielbereich“ ist voreingestellt.
+2. Optional kannst du mit „Bereich prüfen“ den Ausschnitt vorab messen.
+   Das Programm minimiert sich kurz. Es prüft mehrere Bildschirmbilder im
+   Arbeitsspeicher. Davon wird weder ein Bild noch ein Video gespeichert.
+   Nach der Messung erscheint das Ergebnis unten im Hauptfenster.
+3. Starte mit Strg + Alt + F9 die Aufnahme oder aktiviere Instant Replay.
+   In der Automatik prüft das Programm beim Start jeder neuen Sitzung den
+   Bildschirm erneut. Der kurze Test dauert etwa eine Sekunde, danach
+   startet die Aufnahme. Im Overlay siehst du die Videoauflösung.
+4. Eine Sitzung behält den erkannten Bereich für Aufnahme und Replay.
+   Auch bei Menüs, Ladebildern oder Fensterwechseln springt der Ausschnitt
+   nicht. Für einen neuen Ausschnitt Aufnahme stoppen, Replay deaktivieren
+   und neu starten. Die Automatik erkennt symmetrische schwarze Balken.
+   Sie erkennt keine Prozesse oder Spielfenster. Alle Fenster und Hinweise
+   innerhalb des Ausschnitts können aufgenommen werden.
+5. Sind die Ränder zu dunkel, zu uneinheitlich oder nicht sicher erkennbar,
+   kann das ganze Bild erhalten bleiben. Bei schwarzen Balken nur in einem
+   Vorspann erst danach starten. Für eine unveränderte Aufnahme wähle
+   „Voller Bildschirm“. Das gilt besonders bei Spielen, die während einer
+   Sitzung zwischen verschiedenen Bildformaten wechseln.
+
+Beispiel für Samsung Odyssey G9 mit 5120 × 1440
+
+• Bei 400 schwarzen Pixeln links und rechts bleiben 4320 × 1440 übrig.
+  Die Auswahl „3:1 · Mitte“ legt diesen Bereich auf diesem Monitor fest,
+  auch wenn das Spiel beim Start noch lädt. Nur bei passendem Inhalt
+  verwenden, sonst werden Teile des Bildes abgeschnitten. Auf schmaleren
+  Monitoren kann 3:1 auch Bildteile oben und unten entfernen.
+• Die optionalen 75 % beziehen sich auf Breite und Höhe. Das vollständige
+  ausgewählte Bild wird kleiner gespeichert. Der Monitor bleibt unverändert.
+  Aus 4320 × 1440 werden 3240 × 1080, aus 5120 × 1440 werden 3840 × 1080.
+  Kleine Rundungen auf videokompatible Maße sind möglich. Die Verkleinerung
+  ist ab Werk aus und kann vor einer Sitzung gewählt werden.
+• DirectX verkleinert auf der Grafikkarte. Im GDI-Modus übernimmt FFmpeg
+  die Skalierung. Dort kann zusätzliche CPU-Last entstehen. Weniger
+  Bildpunkte sind keine Garantie für höhere Spiel-FPS oder eine kleinere
+  Datei bei gleichbleibender Bitrate. Starte mit voller Detailschärfe.
+  Bei störender Last probiere 75 % und anschließend gegebenenfalls 40 FPS.
+• Die Beschriftung mit saaross.de wird im fertigen Ausschnitt standardmäßig unten rechts
+  platziert. Schwarze Balken, die ein Videoplayer zum Anpassen an einen
+  anderen Monitor einblendet, gehören nicht zur Aufnahme.
+• „Leistungstest“ misst das Kodieren eines Testbildes. Bei Automatik gilt
+  dafür die maximale Ausgabegröße vor der eigentlichen Bereichsmessung.
+
+Ton einstellen seit Version 0.2.1
+
+• Der Regler „Systemton im Video“ hebt die Aufnahme des Windows-Systemtons
+  in Schritten von 1 dB an. Beim Programmstart sind +4 dB voreingestellt.
+  Der Regler ist aktiv, wenn „Systemton“ eingeschaltet ist. Windows, die
+  Lautstärke im Spiel und das Wiedergabegerät bleiben unverändert.
+• 0 dB stellt den bisherigen Originalpegel wieder her. Maximal sind +12 dB
+  möglich. Änderungen sind während der Aufnahme und im laufenden Replay
+  möglich und wirken nur auf neu erfassten Ton. Bereits gepufferte Sekunden
+  werden nicht rückwirkend geändert. Die Einstellung gilt für die Sitzung.
+• Das Mikrofon erhält keine Verstärkung durch den Regler. Bei positiver
+  Anhebung begrenzt die Anwendung laute Spitzen der Stereosumme vor der
+  AAC-Kodierung auf ungefähr −1,5 dBFS. Wenn Spiel und Sprache zusammen
+  sehr laut sind, dämpft dieser Begrenzer die gesamte Mischung vorübergehend.
+  Beim Start nur mit Mikrofon wird die ursprüngliche Lautstärke verwendet.
+• Teste die Aufnahme am besten mit kurzen Dialogen und lauten Kampfszenen.
+  Wenn die Mischung hörbar schwankt, stelle eine geringere Anhebung ein.
+• Die Statusanzeige oben links soll nur beim Spielen zu sehen sein.
+  Das zweizeilige Wasserzeichen steht an der gewählten Stelle im Video.
+
+Aufnahmefunktionen seit 0.2.0
+
+• DirectX bevorzugen ist aktiv. Windows Desktop Duplication liefert das Bild
+  des ausgewählten Bildschirms. Direct3D 11 übernimmt den Ausschnitt, die
+  Umwandlung zu NV12 (SDR, BT.709) und das Wasserzeichen. Beim Standardweg gehen nach
+  dem Auslesen die Bilddaten und ggf. der Ton zusammen an FFmpeg.
+• Das Overlay zeigt DX und die Zahl der Bildschirmaktualisierungen pro Sekunde.
+  Diese Zahl darf bei Standbildern sinken. Sie misst keine Spiel-FPS. Nach dem
+  Speichern meldet das Hauptfenster den Durchschnitt über die gesamte laufende
+  Sitzung, auch wenn ein Replay kürzer ist.
+• Steht dort GDI, läuft die kompatible Bildschirmaufnahme. Sie wird bei
+  aktivierter Mauszeiger-Option, CPU-Encoder, deaktiviertem DirectX oder bei
+  fehlendem DirectX-Zugriff zum Start verwendet. Bei starker Belastung 75 %
+  oder eine niedrigere Bildrate probieren. Bei einem Verlust des Bildschirm-
+  zugriffs während der Aufnahme beendet die App die Sitzung. Moduswechsel und
+  Sperren des Desktops nach Möglichkeit vorher durchführen.
+• Wähle 30, 40, 60, 90 oder 120 FPS. Für einen ersten Vergleich empfehlen sich eine
+  bewegte Spielszene im randlosen Fenster und 20 Sekunden Aufnahme mit 60 FPS.
+  Achte auf DX oder GDI im Overlay und den Tonpegel. Falls es ruckelt, dieselbe
+  Szene mit 40 FPS probieren. Gleiche Spielsituation und Einstellungen verwenden.
+  Die Bildwiederholrate des Monitors wird dabei nicht verändert.
+• TON ✓ meldet gerade aktiven Ton. TON · steht für eine ruhige Passage nach
+  vorigem Signal. KEIN PEGEL erscheint, wenn noch kein ausreichendes Signal
+  gemessen wurde. OHNE TON bedeutet, dass beide Tonquellen ausgeschaltet sind.
+  Bei dauerhaft fehlendem Pegel in Windows das Standardausgabegerät prüfen.
+  Ein Spiel kann ein anderes Gerät verwenden. Danach die Sitzung neu starten.
+• Das dezente Wasserzeichen enthält „Erstellt mit SaarOSS Game
+  Capture“ und „saaross.de“. Es ist Teil des Bildes in neu aufgenommenen
+  Clips und Replays. Vorhandene Aufnahmen und alte Puffer bleiben unverändert.
+
+Schnellstart für Spiele
+
+• Verwende den randlosen Fenstermodus. Der gewählte Bildschirmbereich wird
+  einschließlich sichtbarer Programme und Benachrichtigungen aufgezeichnet.
+  Vor dem Start vertrauliche Fenster schließen. Exklusives Vollbild und
+  geschützte Inhalte können schwarz erscheinen. Keine Injektion in Spiele.
+• Systemton ist beim Programmstart ausgewählt. Das Mikrofon ist aus.
+  Erst beim Start von Aufnahme oder Replay werden die ausgewählten Quellen
+  erfasst. Der Systemton umfasst auch andere Anwendungen und Benachrichtigungen.
+  Die beiden Quellen werden zu einer Stereospur gemischt. Bei Gesprächen
+  vorher alle Beteiligten fragen. Spiele und Töne nur mit Erlaubnis aufnehmen.
+• Strg + Alt + F9 startet und beendet die Aufnahme. Bei aktivem Replay
+  bleibt der Replay-Puffer danach an. Ohne Aufnahme beendet „Deaktivieren“
+  das Replay und verwirft den ungesicherten Puffer.
+• Für Instant Replay zuerst „Aktivieren“ drücken. Strg + Alt + F10 sichert
+  einen Clip mit bis zu 15, 30, 60, 120 oder 300 Sekunden. Die Sicherung
+  wartet den laufenden Sekundenabschnitt ab. Die Grenze kann um etwa eine
+  Sekunde abweichen. Bei noch nicht gefülltem Puffer wird der vorhandene
+  Zeitraum gesichert. Eine Aufnahme kann gleichzeitig weiterlaufen.
+• Strg + Alt + F11 schaltet das Status-Overlay ein und aus. Es zeigt Dauer
+  und Pufferstand. Windows soll es aus der Aufnahme ausblenden. Prüfe das
+  vor dem ersten Einsatz mit einem kurzen Clip. Das kann je nach Spiel,
+  Windows-Version und Aufnahmeverfahren abweichen. Das Overlay ist keine
+  Messung der tatsächlichen Spiel-FPS.
+• Beim Minimieren läuft die App weiter. Stelle sie über die Taskleiste wieder
+  her. Die Tastenkürzel gelten bei laufender App systemweit. Wenn ein anderes
+  Programm sie belegt, nutze die Schaltflächen.
+• Die MP4-Datei erscheint nach dem Zusammenfügen und der Prüfung im gewählten
+  Ordner. „Im Explorer zeigen“ markiert den zuletzt gespeicherten Clip.
+  Du kannst ihn per Drag & Drop in einen passenden Videoeditor übernehmen.
+  SaarOSS Video Studio Pro ist optional. Es gibt keinen Upload und kein Streaming.
+
+Welche Einstellung passt?
+
+Für 5120 × 1440 sind HEVC, 60 FPS und 40 Mbit/s ein Startpunkt. Bei 40 Mbit/s
+entstehen rechnerisch rund 300 MB pro Minute zuzüglich Ton und Dateistruktur.
+Für 16:9 auf diesem Monitor liefert die mittige Auswahl 2560 × 1440. Die
+äußeren Bildbereiche fehlen dann, einschließlich dort platzierter Spielanzeigen.
+H.264 eignet sich für breitere Abspielkompatibilität bei 16:9. Ab einer Breite
+über 4096 Pixeln wähle bei Hardwarekodierung HEVC. Mit „Leistungstest“ misst
+du die Erzeugung und Kodierung von 360 Testbildern. Die Bildwiederholrate in
+Hz ist eine Monitoreinstellung. Der Test misst weder die FPS im Spiel noch
+die Bildschirmkopie oder die Geschwindigkeit des Datenträgers. 30, 40, 60, 90 oder 120 FPS
+sind Zielwerte. Die Aufnahme kann bei hoher Last Bilder wiederholen.
+Zum Vergleichen die gleiche Spielszene einmal ohne und einmal mit Aufnahme
+spielen und die FPS-Anzeige des Spiels beobachten. Bei Rucklern zuerst 40 FPS oder 75 % probieren. Die App verändert keine Spiele- oder Monitoreinstellungen.
+
+Wiederherstellung und Platzbedarf
+
+Der Ordner SaarOSS-Puffer im gewählten Ziel enthält während einer Sitzung
+kurze MKV-Dateien. Beim Speichern muss vorübergehend Platz für die Abschnitte
+und die fertige MP4 vorhanden sein. Eine Reserve wird während der Aufnahme
+geprüft. Beende das Programm regulär und warte das Speichern ab.
+Nach einem Abbruch den bisherigen Zielordner erneut wählen. „Puffer retten“
+öffnet die Sitzungsauswahl. Wähle den Unterordner mit Datum und Uhrzeit.
+Die Funktion erstellt eine neue Datei mit dem Präfix Gerettet und behält die
+Originalabschnitte. Wenn der letzte Abschnitt beschädigt ist, kann er fehlen.
+Bei schweren Schäden ist eine vollständige Rettung nicht garantiert. Prüfe Bild,
+Ton und Dauer vor dem manuellen Entfernen eines verwaisten Puffers.
+Zum Entfernen der portablen Testfassung das Programm schließen, den separaten
+Programmordner und ggf. die selbst erstellte Verknüpfung entfernen. Vorher
+alle eigenen Aufnahmen und Puffer sichern. Es gibt keine Änderung am Studio,
+keinen Dienst und keinen Autostart.
+
+Entwicklung
+
+Der Quellcode liegt im Ordner Quellcode des vollständigen ZIP-Pakets. Zum Bauen unter Windows werden das
+.NET-10-SDK und die NuGet-Pakete System.Management 10.0.2 und
+NAudio.Wasapi 2.2.1 samt NAudio.Core
+benötigt. Zusätzlich sind Rust stable x86_64-pc-windows-gnu und der x64-
+Compiler cl.exe von Visual Studio 2022 oder den Build Tools erforderlich.
+Build.ps1 erzeugt die zusammengehörige EXE und DLL im Ordner Build-…\Programm.
+Aufruf in PowerShell aus dem entpackten Hauptordner
+    .\Quellcode\Build.ps1
+Optional sind -RustOrdner für den Ordner mit bin\rustc.exe und lib\rustlib,
+-Compiler für den vollständigen Pfad zur x64-cl.exe sowie -NugetQuelle
+für einen vorhandenen Paketcache möglich. Der C-Adapter verwendet die
+portablen Typdefinitionen des NVENC-Headers und die Windows-x64-ABI.
+Quellstand des mitgelieferten Headers
+https://github.com/FFmpeg/nv-codec-headers/releases/tag/n12.1.14.0
+Lizenztext im Header und in Lizenzen\NVENC-Header.txt.
+Für den direkten HEVC-Test kann die kompilierte EXE mit --gputest und
+einem neuen, lokalen Testordner gestartet werden. --vergleich und ein
+neuer Ordner starten die zwei Profilvergleiche. Beide Optionen erzeugen
+nur Testbilder. --gputest schreibt zusätzlich Testclips mit Testton.
+Die optionalen Tests in Check.cs und WindowTest.cs sind auf NVIDIA NVENC
+und HEVC in 5120 × 1440 ausgelegt. Sie erzeugen Testbild und Testton selbst.
+--wechseltest mit einem neuen lokalen Testordner prüft die Fehlerbehandlung
+ohne Bildschirmzugriff. --wechselvideo mit einem neuen Ordner benötigt
+HEVC NVENC und FFmpeg und simuliert zwei Ausfälle mit Testbild und Testton.
+Hinweise zu enthaltenen Komponenten stehen unter Lizenzen.
+
+--profiltest mit einem neuen lokalen Testordner prüft Profilverwaltung,
+Monitorzuordnung, alle fünf Tonzeitachsen und Aufnahmen mit 90 und 120 FPS
+in 1920 × 1080. Dieser Entwicklertest braucht HEVC NVENC und FFmpeg.
+--empfehlungstest prüft die Oberfläche und die Profilberatung im Testmodus.
+Er schreibt ausschließlich die Testausgabe in das aktuelle Arbeitsverzeichnis.
+--breitbildtest mit einem neuen lokalen Testordner prüft auf einer NVIDIA-
+Grafikkarte mit HEVC NVENC die Ausgabe bei 5120 × 1440 mit 60, 90 und
+120 FPS. Die erzeugten MP4-Dateien enthalten ein künstliches Bewegungsmuster
+und Testton. Während der Prüfung kann die GPU stark ausgelastet werden.
+
+--gamingtest mit einem neuen lokalen Testordner prüft unter anderem die
+Smart-Randmessung, alte Profile, EXE-Zuordnungen, Messwerte, parallele
+Aufnahme und Replay, Zeitmarken, Berichte und Wiederherstellung.
+Dazu werden NVIDIA HEVC NVENC, FFmpeg und FFprobe benötigt.
+
+Entwicklertests der Creator Edition
+In einem leeren lokalen Testordner aus PowerShell die folgenden Befehle
+nacheinander aufrufen. Den Programmpfad an den entpackten Ordner anpassen.
+    $exe = 'C:\Pfad\zum\Programm\SaarOSS-Game-Capture.exe'
+    Start-Process -FilePath $exe -ArgumentList '--creatortest creatortest' -Wait
+    Start-Process -FilePath $exe -ArgumentList '--galerietest' -Wait
+    Start-Process -FilePath $exe -ArgumentList '--av1test av1test' -Wait
+Die Tests setzen die passende NVIDIA-Hardware für AV1, HEVC und H.264
+voraus. Der Galerie-Test benötigt im aktuellen Arbeitsverzeichnis den
+zuvor erstellten Ordner creatortest mit Testvideos und Berichten. Er
+erzeugt u. a. Ansichten der Benutzeroberfläche als PNG. Diese können
+lokale Pfade und Hardwareangaben enthalten. Bitte vor Weitergabe prüfen.
+
+Entwicklertests der Erkennung
+--szenentest mit einem neuen lokalen Verzeichnis erzeugt künstliche
+Kontrastmuster und Testton. Benötigt HEVC NVENC und DirectX. Die Optionen
+--szenenprobe bf6 und --szenenprobe d4 mit anschließendem MP4-Pfad
+analysieren die gewählte Datei und schreiben eine neue Szenenprobe-*.txt
+im aktuellen Arbeitsordner. Die Testdateien sind nicht im Paket enthalten.
