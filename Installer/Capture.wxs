@@ -1,0 +1,99 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="SaarOSS Game Capture 1.0.0 RC1" Manufacturer="SaarOSS.de - Michael Nicola" Version="1.0.0" Language="1031" Scope="perUser" UpgradeCode="2411EAE8-1ACE-4CA4-97A6-A159A51B1B64" InstallerVersion="500">
+    <SummaryInformation Description="SaarOSS Game Capture 1.0.0 RC1" />
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="Eine neuere Version ist bereits installiert."/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="low"/>
+    <Property Id="SAAROSS_PRODUCT" Value="SaarOSS.GameCapture.win-x64"/>
+    <Icon Id="CaptureIcon" SourceFile="Capture.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="CaptureIcon"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://saaross.de/"/>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="PROGRAMS" Name="Programs">
+        <Directory Id="PUBLISHER" Name="SaarOSS">
+          <Directory Id="APPDIR" Name="Game Capture">
+            <Directory Id="LICENSES" Name="Lizenzen"><Directory Id="RUST" Name="Rust"/></Directory>
+            <Directory Id="TOOLS" Name="Werkzeuge"/>
+          </Directory>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder"/>
+    <Feature Id="Capture" Title="SaarOSS Game Capture" Level="1">
+      <Component Id="C0" Guid="8C11091D-B646-4930-8165-431D3EFE43A9" Directory="APPDIR">
+        <File Id="F0" Source="$(var.App)\SaarOSS-Game-Capture.exe"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File0" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C1" Guid="08ADDC71-6072-49A2-ADBF-50A762E5EFDD" Directory="APPDIR">
+        <File Id="F1" Source="$(var.App)\SaarOSS.Direct.dll"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File1" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C2" Guid="7DC702F7-333F-4A40-B4C2-B6F84E4B84A8" Directory="APPDIR">
+        <File Id="F2" Source="$(var.App)\Game-Capture-DE.pdf"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File2" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C3" Guid="C50986E3-1901-4860-B02E-5DC2231BA31C" Directory="APPDIR">
+        <File Id="F3" Source="$(var.App)\Game-Capture-EN.pdf"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File3" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C4" Guid="E5BE9D71-E81E-415F-B82D-A21EAEB795BE" Directory="APPDIR">
+        <File Id="F4" Source="$(var.App)\Liesmich.txt"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File4" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C5" Guid="31BF28E5-D9A8-48BD-8630-8F27238B688E" Directory="LICENSES">
+        <File Id="F5" Source="$(var.App)\Lizenzen\DotNet-Lizenz.txt"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File5" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C6" Guid="948DFBD6-2F61-480B-B425-3754D50DF988" Directory="LICENSES">
+        <File Id="F6" Source="$(var.App)\Lizenzen\GPL-3.0.txt"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File6" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C7" Guid="08556C26-FD8E-4876-A199-12CDD0578C58" Directory="LICENSES">
+        <File Id="F7" Source="$(var.App)\Lizenzen\NAudio-Lizenz.txt"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File7" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C8" Guid="98398E0D-3121-4EC2-A737-F50515FF722D" Directory="LICENSES">
+        <File Id="F8" Source="$(var.App)\Lizenzen\NVENC-Header.txt"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File8" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C9" Guid="15340093-F85C-48C0-9E38-1775176423AA" Directory="LICENSES">
+        <File Id="F9" Source="$(var.App)\Lizenzen\System.Management-Hinweise.txt"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File9" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C10" Guid="D9582867-7290-4570-A886-4B69F96CE238" Directory="LICENSES">
+        <File Id="F10" Source="$(var.App)\Lizenzen\THIRD-PARTY-NOTICES.TXT"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File10" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C11" Guid="4B20ECFE-692F-444C-8641-CED2358F0A14" Directory="LICENSES">
+        <File Id="F11" Source="$(var.App)\Lizenzen\WindowsDesktop-Lizenz.txt"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File11" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C12" Guid="6599C731-1D83-4A21-A9CF-52F72EF5D759" Directory="RUST">
+        <File Id="F12" Source="$(var.App)\Lizenzen\Rust\COPYRIGHT.txt"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File12" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C13" Guid="A0E919FC-0B4D-437F-AA1B-E37A4EB3DE32" Directory="RUST">
+        <File Id="F13" Source="$(var.App)\Lizenzen\Rust\LICENSE-APACHE.txt"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File13" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C14" Guid="4DF09280-6BC3-4985-B4D0-51B10B3B5ADA" Directory="RUST">
+        <File Id="F14" Source="$(var.App)\Lizenzen\Rust\LICENSE-MIT.txt"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File14" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="C15" Guid="736B9A4D-8871-4A65-BC6F-695551E7C59E" Directory="TOOLS">
+        <File Id="F15" Source="$(var.App)\Werkzeuge\Hinweis.txt"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="File15" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+      <Component Id="Menu" Directory="ProgramMenuFolder" Guid="F183D39D-F3CB-430A-AFB1-248BA4BA9ED9">
+        <Shortcut Id="Entry" Name="SaarOSS Game Capture" Target="[#F0]" WorkingDirectory="APPDIR" Icon="CaptureIcon"/>
+        <RegistryValue Root="HKCU" Key="Software\SaarOSS\GameCapture\Installer" Name="Menu" Value="1" Type="integer" KeyPath="yes"/>
+        <RemoveFolder Id="RemoveTools" Directory="TOOLS" On="uninstall"/>
+        <RemoveFolder Id="RemoveRust" Directory="RUST" On="uninstall"/>
+        <RemoveFolder Id="RemoveLicenses" Directory="LICENSES" On="uninstall"/>
+        <RemoveFolder Id="RemoveApp" Directory="APPDIR" On="uninstall"/>
+        <RemoveFolder Id="RemovePublisher" Directory="PUBLISHER" On="uninstall"/>
+      </Component>
+    </Feature>
+    <ui:WixUI Id="WixUI_Minimal"/>
+    <WixVariable Id="WixUILicenseRtf" Value="Lizenz.rtf"/>
+  </Package>
+</Wix>

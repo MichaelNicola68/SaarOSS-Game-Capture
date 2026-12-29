@@ -1,0 +1,54 @@
+SaarOSS Game Capture 1.0.0 RC1
+Entwicklerhinweise für Build und Updates
+
+EXE und DLL entstehen gemeinsam durch Quellcode\Build.ps1. Die verwendeten
+Werkzeuge und Parameter sind in der Liesmich-Datei beschrieben. Für einen
+neuen MSI-Build das zusammengehörige Dateipaar in einer Arbeitskopie unter
+Portable ablegen. Die beiden PDF-Handbücher sowie Lizenzen und Werkzeughinweise
+in diesem Verzeichnis belassen. Aus dem entpackten Hauptordner starten.
+
+    .\Installer\MSI.ps1
+
+Der Build setzt WiX 7.0.1 und WixToolset.UI.wixext 7.0.1 voraus. Bei einem
+abweichenden Pfad die Erweiterungs-DLL über -UI angeben. Der Build erzeugt
+einen separaten Ordner mit Setup.msi. Die Installationsdatei ist für das
+aktuelle Windows-Konto ausgelegt. Vor Weitergabe eine saubere Installation,
+Reparatur, ein Upgrade und eine Deinstallation in einer Testumgebung prüfen.
+
+Die RC1 verwendet die MSI-Produktversion 1.0.0. Für ein Folgepaket die dritte
+Versionsstelle erhöhen, z. B. auf 1.0.1. Die Produktkennung, den UpgradeCode
+und die GUIDs vorhandener Komponenten beibehalten. Versionsangaben in der App,
+in ReleaseInfo.Current, der Projektdatei, dem Installer und der Dokumentation
+gemeinsam aktualisieren. Die Versionslogik verwendet drei numerische Stellen.
+
+Die beigelegte Datei windows-x64.json beschreibt exakt die hier enthaltene MSI.
+Für die optionale Onlineprüfung ist folgende Adresse in der App vorgesehen.
+
+    https://saaross.de/updates/game-capture/windows-x64.json
+
+Zum Freischalten nach eigener Freigabe den Katalog im UTF-8-Format ohne
+Weiterleitung an dieser Adresse bereitstellen. Die App ruft ihn nur manuell
+ab. Er enthält keine ausführbaren Befehle und keine Download-URL. Die App
+bietet einen getrennten Link zur Website an. Bei einer neueren Version wird
+die MSI-Prüfsumme aus der Antwort in das Eingabefeld übernommen.
+
+Nach jedem Build oder einer Signierung die neue MSI-Prüfsumme ermitteln.
+    Get-FileHash .\Setup.msi -Algorithm SHA256
+
+Nur den 64-stelligen Wert für Sha256 im Katalog verwenden. Die Prüfsumme der
+ZIP-Datei getrennt veröffentlichen. Die MSI-Prüfung prüft Hash, Kennung,
+Hersteller, UpgradeCode und Versionsrichtung. Eine Prüfsumme bestätigt die
+Identität des Herausgebers nur in Verbindung mit einer vertrauenswürdigen
+Quelle. Diese Testausgabe enthält keine digitale Herausgebersignatur.
+
+Die Medien- und Gerätefunktionen können mit den Tests in Liesmich.txt
+geprüft werden. Aus einem separaten, beschreibbaren Testordner den
+folgenden Test mit passendem MSI-Pfad aufrufen.
+
+    Start-Process 'C:\Pfad\Portable\SaarOSS-Game-Capture.exe' -ArgumentList '--rctest "C:\Pfad\Setup.msi"' -Wait
+
+Der Test liest die MSI, prüft auch absichtlich falsche Prüfsummen und erzeugt
+für die Wiederherstellung nur eigene Testdaten. Die Testdateien mit Namen
+ffmpeg.exe und ffprobe.exe enthalten reinen Text und werden nicht gestartet.
+Die Vorschauoptionen --vorschau und --preview-en testen beide Sprachen ohne
+Registrierung globaler Tasten. Die Bilder können lokale Geräte und Pfade zeigen.
